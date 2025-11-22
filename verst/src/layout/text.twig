@@ -1,0 +1,124 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Текстовая страница" %}
+
+{% block page %}
+	<div class="container my-8 my-md-20">
+		<h1>Основной заголовок 1</h1>
+		<h2 class="fw-normal">Ползаголовок 2</h2>
+		<p>Мы вынуждены отталкиваться от того, что выбранный нами инновационный путь играет определяющее значение для своевременного выполнения сверхзадачи. Мы вынуждены отталкиваться от того, что перспективное планирование требует анализа системы массового участия. Задача организации, в особенности же начало повседневной работы по формированию позиции в значительной степени обусловливает важность направлений прогрессивного развития. Таким образом, внедрение современных методик не оставляет шанса для экспериментов, поражающих по своей масштабности и грандиозности. Безусловно, существующая теория способствует подготовке и реализации кластеризации усилий. В рамках спецификации современных стандартов, диаграммы связей освещают чрезвычайно интересные особенности картины в целом, однако конкретные выводы, разумеется, рассмотрены исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="py-8 px-8 py-md-11 px-md-14 rounded-2 bg-light">
+			<div class="mb-9">
+				<svg width="34" height="30" viewbox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M30.8125 15H25.5V10.7143C25.5 8.35045 27.4059 6.42857 29.75 6.42857H30.2812C31.1645 6.42857 31.875 5.71205 31.875 4.82143V1.60714C31.875 0.716518 31.1645 0 30.2812 0H29.75C23.8797 0 19.125 4.79464 19.125 10.7143V26.7857C19.125 28.5603 20.5527 30 22.3125 30H30.8125C32.5723 30 34 28.5603 34 26.7857V18.2143C34 16.4397 32.5723 15 30.8125 15ZM11.6875 15H6.375V10.7143C6.375 8.35045 8.28086 6.42857 10.625 6.42857H11.1562C12.0395 6.42857 12.75 5.71205 12.75 4.82143V1.60714C12.75 0.716518 12.0395 0 11.1562 0H10.625C4.75469 0 0 4.79464 0 10.7143V26.7857C0 28.5603 1.42773 30 3.1875 30H11.6875C13.4473 30 14.875 28.5603 14.875 26.7857V18.2143C14.875 16.4397 13.4473 15 11.6875 15Z" fill="#39C7AC"/>
+				</svg>
+			</div>
+			<p class="fs-6">
+				Цитата 1<br>
+				Задача организации, в особенности же начало повседневной работы по формированию позиции в значительной степени обусловливает
+				<a href="#">важность направлений</a>
+				прогрессивного развития.<p/>
+			</p>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<h1>Основной заголовок 1</h1>
+		<h2 class="fw-normal">Ползаголовок 2</h2>
+		<div class="row mt-8">
+			<div class="col-12 col-md-6">
+				<h3>Заголовок 3</h3>
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc accuan eget.
+				</p>
+			</div>
+			<div class="col-12 col-md-6">
+				<h3>Заголовок 3</h3>
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo. Proin sodales pulvinar sic tempor. Sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum, nulla luctus pharetra vulputate, felis tellus mollis orci, sed rhoncus pronin sapien nunc accuan eget.
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="rounded-2 bg-light text-center p-12 py-16">
+			<img src="/img/text/banner_text.png" alt="">
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<p>Мы вынуждены отталкиваться от того, что выбранный нами инновационный путь играет определяющее значение для своевременного выполнения сверхзадачи. Мы вынуждены отталкиваться от того, что перспективное планирование требует анализа системы массового участия. Задача организации, в особенности же начало повседневной работы по формированию позиции в значительной степени обусловливает важность направлений прогрессивного развития. Таким образом, внедрение современных методик не оставляет шанса для экспериментов, поражающих по своей масштабности и грандиозности. Безусловно, существующая теория способствует подготовке и реализации кластеризации усилий. В рамках спецификации современных стандартов, диаграммы связей освещают чрезвычайно интересные особенности картины в целом, однако конкретные выводы, разумеется, рассмотрены исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="swiper" id="textImgList">
+			<div class="swiper-wrapper">
+				{% for i in 0..4 %}
+					<div class="swiper-slide">
+						{% include '/inc/pages/text/carousel_list.twig' %}
+					</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-pagination position-relative mt-12"></div>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-5">
+			Основной заголовок 1
+		</div>
+		<div class="swiper" id="homeBlogList">
+			<div class="swiper-wrapper">
+				{% for i in 0..6 %}
+					<div class="swiper-slide">
+						{% include '/inc/pages/blog/blog_list_preview.twig' %}
+					</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-pagination position-relative mt-12"></div>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-5">
+			Основной заголовок 1
+		</div>
+		<div class="overflow-x-auto">
+			<div class="table-scroll-wrapper">
+				<div class="d-flex fw-bold py-4 bg-primary fs-4">
+					<div class="col-1 ps-8">№</div>
+					<div class="col-3">Блок 1</div>
+					<div class="col-3">Блок 2</div>
+					<div class="col-3">Блок 3</div>
+				</div>
+				{% for i in 0..3 %}
+					<div class="d-flex py-4 fs-4 {{ loop.index0 is even ? '' : 'bg-light' }}">
+						<div class="col-1 ps-8">{{ i + 1 }}</div>
+						<div class="col-3">Тест</div>
+						<div class="col-3">Текст</div>
+						<div class="col-3">Текст</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-5">
+			Основной заголовок 1
+		</div>
+		<ol class="fs-4">
+			{% for i in 0..5 %}
+				<li>Мы вынуждены отталкиваться от того, что выбранный нами инновационный путь играет определяющее значение для своевременного выполнения сверхзадачи.</li>
+			{% endfor %}
+		</ol>
+	</div>
+	<div class="container my-12 my-md-20">
+		{% include '/inc/main/cookie_agreement.twig' %}
+	</div>
+
+{% endblock %}

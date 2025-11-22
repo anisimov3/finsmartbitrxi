@@ -1,0 +1,178 @@
+<div class="filter_wrap  mt-7 mt-md-12 w-100">
+	<div class="row filter_wrap-absolute z-3 g-4">
+		{% set offersFilter = [
+            {
+                'title': 'Марка / Модель',
+                'items': [
+                'Марка / Модель1',
+                'Марка / Модель2',
+                'Марка / Модель3',
+            ],
+            },
+            {
+                'title': 'Кузов',
+                'items': [
+                'Кузов1',
+                'Кузов2',
+                'Кузов3',
+            ],
+            },
+            {
+                'title': 'Двигатель',
+                'items': [
+                'Двигатель1',
+                'Двигатель2',
+                'Двигатель3',
+            ],
+            },
+            {
+                'title': 'Коробка',
+                'items': [
+                'Коробка1',
+                'Коробка2',
+                'Коробка3',
+            ],
+            },
+            {
+                'title': 'Привод',
+                'items': [
+                    'Привод1',
+                    'Привод2',
+                    'Привод3',
+                ],
+            },
+            {
+                'title': 'Состояние',
+                'items': [
+                    'Состояние1',
+                    'Состояние2',
+                    'Битая крашеная',
+                ],
+            },
+            {
+                'title': 'Участие в ДТП',
+                'items': [
+                    'Было',
+                    'Небыло',
+                    'Не известно',
+                ],
+            },
+            {
+                'title': 'Кол-во владельцев',
+                'items': [
+                    'Было',
+                    'Небыло',
+                    'Не известно',
+                ],
+            },
+        ] %}
+
+		{% for filter in offersFilter %}
+			<div class="col-lg-3 main__option mb-1 mb-md-3 mb-lg-0 col-md-6">
+				<select class="js-select2 h-100" name="offersFilter" placeholder="{{ filter.title }}">
+					<option value=""></option>
+					{% for key, item in filter.items %}
+						<option value="{{ item }}">{{ item }}</option>
+					{% endfor %}
+				</select>
+			</div>
+		{% endfor %}
+
+		{% set rangeInputs = [
+            {
+                'min': 'Цена от, в руб',
+                'max': 'до, в руб'
+            },
+            {
+                'min': 'Пробег от, в км',
+                'max': 'до, в км'
+            },
+            {
+                'min': 'Мощность от, л.с.',
+                'max': 'до, л.с.'
+            },
+            {
+                'min': 'Год выпуска от',
+                'max': 'до'
+            },
+        ] %}
+
+		{% for item in rangeInputs %}
+			<div class="col-12 col-md-6 d-flex mb-1 mb-md-3 mb-lg-0 fs-5 fs-md-4">
+				<input type="text" class="px-8 w-50 form-control border border-secondary-subtle rounded-0 rounded-start fPriceInput" id="" name="price_min" placeholder="{{ item.min }}">
+				<input type="text" class="px-8 w-50 form-control border border-secondary-subtle rounded-0 rounded-end fPriceInput" id="" name="price_max" placeholder="{{ item.max }}">
+			</div>
+		{% endfor %}
+
+
+		{% set colors =  {
+            'title': 'Цвет',
+            'items': [
+                {
+                    'title': 'Все',
+                    'color': false,
+                },
+                {
+                    'title': 'Белый',
+                    'color': 'transparent',
+                    'checked': true,
+                },
+                {
+                    'title': 'Черный',
+                    'color': '#000000',
+                },
+                {
+                    'title': 'Красный',
+                    'color': '#FF0000',
+                },
+                {
+                    'title': 'Зеленый',
+                    'color': '#39C7AC',
+                },
+                {
+                    'title': 'Синий',
+                    'color': '#0000FF',
+                },
+                {
+                    'title': 'Бежевый',
+                    'color': '#F5F5DC',
+                },
+                {
+                    'title': 'Серый',
+                    'color': '#808080',
+                },
+            ],
+        }
+
+        %}
+		<div class="col-lg-3 col-md-6">
+			<div class="custom-dropdown dropdown w-100 h-100 p-0 fs-5 fs-md-4">
+				<button class="d-flex w-100 h-100 p-0 text-dark border border-secondary-subtle form-control dropdown-toggle position-relative justify-content-between align-items-center z-3 px-5 rounded" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-boundary="viewport" data-bs-display="static">
+					<div class="my-auto px-2 py-4 colorText">Цвет</div>
+				</button>
+				<ul class="dropdown-menu w-100 z-2 rounded">
+					{% for color in colors.items %}
+						<li class="px-5 ">
+							<label class="dropdown-item py-3 px-0 {{ not loop.last ? 'border-bottom border-1' : '' }}" for="color-item-{{ loop.index }}">
+								<div>
+									<div class="text-dark">{{ color.title }}</div>
+									{% if color.color != false %}
+										<div class="color {{ color.color == 'transparent' ? 'border' : '' }}" style="background-color: {{ color.color }};"></div>
+									{% else %}
+										<div style="width: 1em; height: 1em;"></div>
+									{% endif %}
+								</div>
+								<input type="checkbox" class="checkbox-input {{ color.color == false ? 'checkAll' : '' }}" id="color-item-{{ loop.index }}" name="color" value="{{ color.title }}" data-checkall='checkAll' {{ color.checked is defined and color.checked ? 'checked' : '' }}>
+							</label>
+						</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+
+
+		<div class="col-lg-3 col-md-6 col-md-6 ms-auto">
+			<input type="submit" class="btn bg-secondary fs-4 fs-md-3 fw-normal w-100" value="Показать предложения">
+		</div>
+	</div>
+</div>

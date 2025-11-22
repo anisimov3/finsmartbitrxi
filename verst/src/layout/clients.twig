@@ -1,0 +1,129 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Клиентам, Документы" %}
+
+{% block page %}
+
+    <div class="container my-8 my-sm-15">
+
+        <div class="mb-10">
+            <h1 class="mb-2">
+                Документы
+            </h1>
+            <div class="fs-9">
+                Готовые документы и шаблоны для удобного оформления лизинга
+            </div>
+        </div>
+
+        {% set tabList = [
+            'Шаблон запросов',
+            'Правила лизинга',
+            'Дополнительные услуги',
+            'Архив'
+        ] %}
+
+        <div class="d-flex flex-wrap gap-3  my-4" id="tab-doc" role="tablist">
+
+            {% for key,val in tabList %}
+            <button class="btn py-2 px-7 fs-4 btn-outline-primary {% if key == 0 %} active {% endif %}"
+                    id="tab-form-btn-{{ key }}" data-bs-toggle="tab" data-bs-target="#tab-form-content-{{ key }}"
+                    type="button" role="tab" aria-controls="tab-form-content" aria-selected="true">
+                {{ val }}
+            </button>
+            {% endfor %}
+
+        </div>
+
+        <div class="tab-content" id="tab-form-content">
+            {% for key,val in tabList %}
+                <div class="tab-pane fade {% if key == 0 %} show active {% endif %}" id="tab-form-content-{{ key }}"
+                     role="tabpanel"
+                     aria-labelledby="tab-form-content-{{ key }}"
+                     tabindex="{{ key }}">
+
+                    <div class="d-flex py-5 flex-column gap-4">
+                        {% for doc_n in 0..3 %}
+                            <div class="w-100 bg-light p-5 px-md-10 rounded d-flex flex-wrap align-items-center justify-content-between gap-5 gap-md-10">
+                                <div class="col-12 col-md-8 d-flex align-items-center gap-8">
+                                    <div>
+                                        <img src="/img/icons/icon_doc.svg" alt="">
+                                    </div>
+                                    <div class="fw-semibold">
+                                        КП Общество с ограниченной ответственностью «ФИНСМАРТ»
+                                    </div>
+                                </div>
+                                <div class="col d-flex justify-content-lg-end">
+{#                                    <button class="btn btn-primary p-2 px-4">#}
+{#                                        Скачать <i class="fa-regular fa-circle-down"></i>#}
+{#                                    </button>#}
+                                    <button class="btn btn-primary fs-4 fw-semibold p-2 px-9 d-flex align-items-center">
+                                        Скачать
+                                        <img class="ms-3" src="/img/contacts/dounload_icon.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="container my-10 my-md-20">
+
+        {% include '/inc/form/form_tabs.twig' %}
+    </div>
+
+    {% set requestBanner = {
+        'text1': 'Электронный документооборот',
+        'text2': 'Ваш ключ к быстрой и прозрачной<br>работе со всеми документами',
+        'img': 'img/home/request_banner_3.png',
+        'img_mob': 'img/home/eDoc.jpg?3'
+    }%}
+
+    <div class="container my-20 mt-0">
+        <div class="position-relative rounded  overflow-hidden">
+
+            <div class="position-absolute rounded top-0 start-0 w-100 h-100">
+                <img class="d-none d-sm-block w-100 h-100 object-fit-cover" style="object-position: center center;" src="{{ requestBanner.img }}" alt="Фоновое изображение">
+                <img class="d-sm-none w-100 h-100 object-fit-cover" style="object-position: center center;" src="{{ requestBanner.img_mob }}" alt="Фоновое изображение">
+            </div>
+
+
+            <div class="position-relative p-8 py-sm-12 px-sm-8 mx-auto" style="max-width: 1200px;">
+                {# Мобильная версия: заголовок сверху, подпись и кнопка снизу #}
+                <div class="d-flex d-lg-none flex-column justify-content-between h-100 text-center gap-28">
+                    <div class="text-white">
+                        <div class="fs-8 fs-sm-12 fw-semibold">{{ requestBanner.text1 }}</div>
+                    </div>
+                    <div class="d-flex flex-column gap-3 align-items-center">
+                        <div class="text-white">
+                            <div class="fs-5 fs-sm-7">{{ requestBanner.text2 }}</div>
+                        </div>
+                        <a href="/doc.html" class="text-decoration-none btn px-15 px-sm-20 fs-3 fs-sm-4 btn-primary py-3 py-sm-4 fw-normal">
+                            Перейти на страницу
+                        </a>
+                    </div>
+                </div>
+                
+                {# Десктопная версия: без изменений #}
+                <div class="d-none d-lg-flex justify-content-between text-center text-sm-start align-items-center flex-lg-row gap-3">
+                    <div class="text-white">
+                        <div class="fs-8 fs-sm-12 fw-semibold">{{ requestBanner.text1 }}</div>
+                        <div class="fs-5 fs-sm-7">{{ requestBanner.text2 }}</div>
+                    </div>
+                    <div>
+                        <a href="/doc.html" class="text-decoration-none btn px-15 px-sm-20 fs-3 fs-sm-4 mt-4 mt-sm-0 btn-primary py-3 py-sm-4 fw-normal">
+                            Перейти на страницу
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

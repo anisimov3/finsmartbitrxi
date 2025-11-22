@@ -1,0 +1,149 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Льготный лизинг" %}
+
+{% block page %}
+
+	{% set mainBanner = {
+        'title': 'Льготный лизинг — техника и оборудование с господдержкой',
+        'text': 'Выгодные условия и низкие ставки для бизнеса!',
+        'img': 'img/leasing_types/banner_main.png',
+        'img_mob': 'img/leasing_types/banner_main_mob.png',
+        'button': true,
+        'textfs': '4'
+    } %}
+	{% include '/inc/main/main_banner.twig' %}
+
+	<div class="container my-12 my-md-20">
+		<div class="h1">
+			Преимущества
+		</div>
+		<div class="row row-gap-6 d-flex">
+			{% set advantages = [
+                '<b>Экономия бюджета</b><br>часть стоимости оплачивает государство',
+                '<b>Срок лизинга:</b><br>от 12 до 60 месяцев<br><b>Аванс</b>от 0%',
+                '<b>График платежей<br>на выбор:</b><br>равный, уменьшающийся или сезонный',
+                '<b>Налоговые льготы:</b><br>уменьшение налогооблагаемой базы'
+            ] %}
+			{% set imgFolder = 'advantages_preferent' %}
+			{% include '/inc/main/advantages.twig' %}
+
+		</div>
+	</div>
+
+	{% set mainBanner = {
+        'title': 'Колесные автотранспортные средства',
+        'subsidies': '10',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Lada, Solaris, ВОЛГАБАС, ТЗА, ЛИАЗ, КАВЗ, ПАЗ, УАЗ, НЕФАЗ, ГАЗ, УРАЛ, СИМАЗ,<br>Sollers, ВИС, КАМАЗ.',
+        'img': 'img/leasing_types/banner_main_preferent_ext_1.png',
+        'img_mob': 'img/leasing_types/banner_main_preferent_ext_1_mob.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 500 000 рублей на один предмет лизинга'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Электромобили и последовательные гибриды',
+        'subsidies': '35',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Моторинвест, Электромобили Мануфэкчуринг РУС, Москвич 3е, АМБЕРАВТО A5,<br>VOYAH FREE, VOYAH DREAM, VOYAH PASSION',
+        'img': 'img/leasing_types/banner_main_preferent_ext_2.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 2 000 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Седельные тягачи',
+        'subsidies': '20',
+        'title2': 'Новые автомобили марки:',
+        'text': 'КАМАЗ, Valdai',
+        'img': 'img/leasing_types/banner_main_preferent_ext_3.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 1 700 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Туристические автобусы категории №3',
+        'subsidies': '20',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Sollers SA9, SA6 и Волгабас Marathon, Serpantin',
+        'img': 'img/leasing_types/banner_main_preferent_ext_4.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 2 000 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% include '/inc/main/popular_offers.twig' %}
+
+	<div class="container my-12 my-md-20">
+		<div class="bg-light rounded px-5 py-10 px-md-20 py-md-20">
+			<div class="text-center mb-5">
+				<div class="fs-13 fw-semibold lh-sm">
+					Оставьте заявку и мы предложим вам подходящий автомобиль
+				</div>
+				<div class="fs-md-10 fs-8 mt-md-2 mt-3 text-muted">
+					Отправка заявки не обязывает вас оформлять лизинг
+				</div>
+			</div>
+			{% include '/inc/form/form_tabs_default.twig' %}
+		</div>
+	</div>
+
+	{# 2. Программы #}
+	<div class="container my-12 my-md-20">
+		<div class="h1">
+			Программы
+		</div>
+		{% include '/inc/main/programs_all.twig' %}
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-5">
+			Полезные статьи о лизинге
+		</div>
+		<div class="swiper" id="homeBlogList">
+			<div class="swiper-wrapper">
+				{% for i in 0..6 %}
+					<div class="swiper-slide">
+						{% include '/inc/pages/blog/blog_list_preview.twig' %}
+					</div>
+				{% endfor %}
+			</div>
+			<div class="swiper-pagination position-relative mt-12"></div>
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		<p>Мы вынуждены отталкиваться от того, что выбранный нами инновационный путь играет определяющее значение для своевременного выполнения сверхзадачи. Мы вынуждены отталкиваться от того, что перспективное планирование требует анализа системы массового участия. Задача организации, в особенности же начало повседневной работы по формированию позиции в значительной степени обусловливает важность направлений прогрессивного развития. Таким образом, внедрение современных методик не оставляет шанса для экспериментов, поражающих по своей масштабности и грандиозности. Безусловно, существующая теория способствует подготовке и реализации кластеризации усилий. В рамках спецификации современных стандартов, диаграммы связей освещают чрезвычайно интересные особенности картины в целом, однако конкретные выводы, разумеется, рассмотрены исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
+	</div>
+
+	{% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

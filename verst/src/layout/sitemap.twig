@@ -1,0 +1,53 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Sitemap html" %}
+
+{% block page %}
+    <div class="container my-20">
+        <div class="bg-light py-5 p-4">
+            <h1 class="h3 mb-4">
+                {{ title }}
+            </h1>
+            {% set sitemapList = {
+                "Главная" : "/index.html",
+                "Электронный документооборот" : '/doc.html',
+                "Клиентам/документы" : '/clients.html',
+                "Контакты" : '/contacts.html',
+                "Отзывы" : '/reviews.html',
+                "О нас" : '/about-us.html',
+                "Ошибка 404" : '/404.html',
+                "Текстовая страница" : '/text.html',
+                "Виды лизинга": '/leasing_types.html',
+                "Финансовый лизинг": '/leasing_finans.html',
+                "Возвратный лизинг": '/leasing_returne.html',
+                "Льготный лизинг": '/leasing_preferent.html',
+                "Плашка куки": '/cookie_agreement.html',
+                "Автомобили легковые": '/passenger_cars_catalog.html',
+                "Автомобили c пробегом": '/used_cars_catalog.html',
+                "Карточка товара": '/product_card.html',
+                "Экспресс": '/express.html',
+                "Программы лизинга": '/leasing_programs.html',
+                "Стандарт": '/standard.html',
+                "Лизинг Оборудования": '/equipment.html',
+                "Программа «Льготный лизинг»": '/preferent.html',
+                "Калькулятор лизинга": '/calculator.html',
+                "Каталог": '/catalog.html',
+                "Политика конфиденциальности": '/privacy-policy.html'
+
+            } %}
+
+            <ol>
+                {% for key, val in sitemapList %}
+                    <li>
+                        <a class="py-1 link-dark text-decoration-none d-block" href="{{ val }}">
+                            {{ key }}
+                        </a>
+                    </li>
+                {% endfor %}
+
+            </ol>
+        </div>
+    </div>
+
+
+{% endblock %}

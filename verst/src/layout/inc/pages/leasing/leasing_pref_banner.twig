@@ -1,0 +1,52 @@
+<div class="container my-12 my-md-20">
+	<div class="w-100 bg-light rounded overflow-hidden position-relative">
+		<div class="d-flex flex-column gap-2 position-relative z-1 d-inline-block py-8 py-md-16 px-8 ps-md-13 lpbContent">
+			<div class="">
+				<div class="mb-9">
+					<div class="fw-semibold mb-1 fs-10 fs-md-12 lh-sm mb-2">
+						{{ mainBanner.title }}
+					</div>
+					<div class="border border-2  bg-white text-primary border-primary rounded px-7 py-2 fs-4 fw-bold d-inline-block">
+						Cубсидии до
+						{{ mainBanner.subsidies }}%
+					</div>
+				</div>
+				<div class="lpbContent2">
+					<div class="fw-normal fw-mb-semibold mb-1 fs-10 fs-md-12 lh-sm mb-2">
+						{{ mainBanner.title2 }}
+					</div>
+					<div class="fs-{{mainBanner.textfs}} d-inline rounded">
+						{{ mainBanner.text }}
+					</div>
+				</div>
+				<div>
+					<div class="fs-7 fw-semibold mb-3 mt-3">
+						Условия:
+					</div>
+					<div>
+						<div>
+							{% for condition in mainBanner.conditions  %}
+								<div class="d-flex mt-2">
+									<div>
+										<div class="text-white bg-primary fs-4 d-flex align-items-center rounded justify-content-center main__banner_pref-bullet">
+											{{ loop.index }}</div>
+									</div>
+									<div class="ms-3">{{ condition }}</div>
+								</div>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="mt-8 mt-md-11 {{ mainBanner.button == true ? '' : 'd-none' }}">
+				<input type="submit" class="btn btn-primary px-21 fw-normal fs-4 d-block" value="Оставить заявку">
+			</div>
+		</div>
+		<img class="h-100 position-absolute object-fit-contain top-0 z-0 lpbImg" src="{{ mainBanner.img }}" alt="">
+		{% if mainBanner.img_mob %}
+			<div class="text-end lpbImg2 d-none d-md-none">
+				<img class="h-100 position-relative z-0 w-100" src="{{ mainBanner.img_mob }}" alt="">
+			</div>
+		{% endif %}
+	</div>
+</div>

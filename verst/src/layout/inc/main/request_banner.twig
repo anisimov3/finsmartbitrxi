@@ -1,0 +1,25 @@
+<div class="container my-20 mt-0">
+    <div class="position-relative rounded  overflow-hidden">
+
+        <div class="position-absolute rounded top-0 start-0 w-100 h-100">
+            <img class="d-none d-sm-block w-100 h-100 object-fit-cover" src="{{ requestBanner.img }}" alt="Фоновое изображение">
+            <img class="d-sm-none w-100 h-100 object-fit-cover" src="{{ requestBanner.img_mob }}" alt="Фоновое изображение">
+        </div>
+
+
+        <div class="position-relative p-8 py-sm-12 px-sm-8 mx-auto pb-27" style="max-width: 1200px;">
+            <div class="d-flex justify-content-between text-center text-sm-start align-items-center flex-lg-row flex-column gap-3">
+                <div class="text-white">
+                    <div class="fs-8 fs-sm-12 fw-semibold">{{ requestBanner.text1 }}</div>
+
+                    <div class="fs-5 fs-sm-7">{{ requestBanner.text2 }}</div>
+                </div>
+                <div>
+                    <button class="btn px-15 px-sm-20 fs-3 fs-sm-4 mt-4 mt-sm-0 btn-outline-primary py-3 py-sm-4 fw-normal  active">
+                        Оставить заявку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

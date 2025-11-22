@@ -1,0 +1,68 @@
+<div class="search-results position-absolute start-0 bg-white z-3 mt-2" id="searchResults">
+    <div class="search-results__inner">
+        {# Категории #}
+        <div class="search-results__section">
+            <div class="search-results__title mb-3">Категории</div>
+            <div class="search-results__item">Хэтчбек</div>
+        </div>
+
+        {# Акционные предложения #}
+        <div class="search-results__section">
+            <div class="search-results__title mb-3">Акционные предложения</div>
+            <div class="search-results__promo-card position-relative">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="position-relative">
+                        <img src="/img/home/car.png" class="search-results__promo-image" alt="Lada Granta">
+                    </div>
+                    <div class="position-relative flex-grow-1 py-2">
+                        <div class="search-results__promo-date mb-1">27/09/2025</div>
+                        <div class="search-results__promo-title mb-3">Скидки на новые легковые автомобили Lada Granta</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="search-results__tag-primary text-white rounded">Аванс 0%</span>
+                            <span class="search-results__tag-warning rounded">Скидка 100 000 ₽</span>
+                            <span class="search-results__tag-primary text-white rounded">Лизинг до 5 лет</span>
+                        </div>
+                    </div>
+                    <div class="search-results__discount-icon p-2 bg-white rounded">
+                        <img class="w-100" src="/img/home/discount.svg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Марки автомобилей #}
+        <div class="search-results__section">
+            <div class="search-results__title mb-3">Марки автомобилей</div>
+            <div class="search-results__item">Lada</div>
+        </div>
+
+        {# Актуальные предложения #}
+        <div class="search-results__section mb-5">
+            <div class="search-results__title mb-3">Актуальные предложения</div>
+            <div class="row g-3">
+                {% for i in 1..3 %}
+                    <div class="col-4">
+                        <div class="search-results__product-card bg-light h-100">
+                            <div class="position-relative">
+                                <img src="/img/home/car.png" class="search-results__product-image w-100" alt="LADA Granta">
+                            </div>
+                            <div class="p-4">
+                                <div class="search-results__product-name fw-normal mb-2">LADA Granta</div>
+                                <div class="search-results__product-price fw-semibold mb-3">от 1 220 000 ₽</div>
+                                <a href="/product_card.html" class="search-results__product-btn btn btn-primary w-100 py-2">Оставить заявку</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# Кнопка "Показать все предложения" #}
+        <div>
+            <a href="/catalog.html" class="search-results__show-all-btn w-100 fw-normal rounded">
+                Показать все предложения
+            </a>
+        </div>
+    </div>
+</div>
+

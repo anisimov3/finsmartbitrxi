@@ -1,0 +1,27 @@
+<div class="programs-wrap h-100 px-4 ps-lg-6 pb-30 pb-lg-0 bg-light rounded overflow-hidden position-relative flex-column d-flex justify-content-between">
+
+	<div class="py-4 pb-lg-0 py-lg-5 d-flex flex-column gap-2 position-relative z-1">
+		<div class="mb-2 ">
+			<div class="fw-semibold mb-1 fs-6">
+				{{ item.title }}
+			</div>
+			<div class="fs-3 fs-md-2 fw-semibold d-inline text-white bg-primary py-2 px-3 rounded">
+				{{ item.text1 }}
+			</div>
+		</div>
+		<div class="fs-3 lh-lg text_shadow">
+			{{ item.text2 }}
+		</div>
+	</div>
+	<div class="z-3 d-flex flex-row-reverse justify-content-end justify-content-lg-start">
+		<a href="{{ item.url }}" class="d-none d-md-block programs-btn btn py-2 px-7 fs-4 btn-primary z-3 mb-4">
+			Подробнее
+		</a>
+		<a href="{{ item.url }}" class="d-md-none programs-btn btn py-2 px-7 fs-4 text-white btn-secondary z-3 mb-4">
+			Подробнее
+		</a>
+	</div>
+	<div class="banner_img-wrap h-100 position-absolute bottom-0 top-lg-0 end-0 z-0 d-flex flex-column justify-content-end">
+		<img class="object-fit-contain h-100" src="img/home/program{{ loop.index }}.png" alt="">
+	</div>
+</div>

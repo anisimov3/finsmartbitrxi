@@ -1,0 +1,38 @@
+<div class="modal fade" id="modalCallbackBase" tabindex="-1" aria-labelledby="modalCallbackBase" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-10">
+                <div class="fs-6 text-center mb-5 fw-semibold">
+                    Заказать обратный звонок
+                </div>
+                <form action="" method="post" class="d-flex flex-column gap-5">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Ваше имя">
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" name="phone" class="form-control" placeholder="Ваш телефон">
+                    </div>
+                    <div class="input-group">
+                        <button type="submit" class="btn w-100 btn-primary">
+                            Отправить
+                        </button>
+                    </div>
+                    <div class="form-check  ">
+                        <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                        <label class="form-check-label fs-3" for="exampleCheck1">
+                            Я принимаю условия <a href="/privacy-policy.html" target="_blank">политики конфиденциальности</a> и даю свое <a
+                                    href="/privacy-policy.html" target="_blank">согласие на обработку и
+                                использование персональных данных </a>
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% include 'search_modal.twig' %}

@@ -1,0 +1,200 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Лизинг Оборудования" %}
+
+{% block page %}
+
+	{% set mainBanner = {
+        'title': 'Программа<br>«Лизинг оборудования»',
+        'text': 'Для тех, кому нужно наращивать объёмы производства.',
+        'img': 'img/leasing_programs/banner_main_equipment.png',
+        'img_mob': 'img/leasing_programs/banner_main_equipment_mob.png',
+        'button': true,
+        'textfs': '4'
+    } %}
+	<div class="container my-4 my-md-20">
+
+		<div class="w-100 bg-light py-0 py-md-25 ps-0 ps-md-13  rounded overflow-hidden position-relative">
+			<div class="d-flex flex-column gap-2 position-relative z-1 p-8 p-md-0">
+				<div class="">
+					<div class="fw-semibold mb-1 fs-12 lh-sm mb-2 ">
+						{{ mainBanner.title }}
+					</div>
+					<div class="fs-{{mainBanner.textfs}} rounded  pe-24 pe-md-12 ltText">
+						{{ mainBanner.text }}
+					</div>
+				</div>
+				<div class="mt-4 mt-md-11 {{ mainBanner.button == true ? '' : 'd-none' }}">
+					<input type="submit" class="btn btn-primary px-8 px-md-21 fw-normal fs-4 d-block mb-5" value="Оставить заявку">
+				</div>
+			</div>
+			<img class="d-none d-md-block h-100 position-absolute object-fit-contain top-0 z-0 ltManBanner" src="{{ mainBanner.img }}" alt="">
+			{% if mainBanner.img_mob %}
+				<img class="d-block d-md-none w-100 position-relative object-fit-contain z-0 ltManBannerMob" src="{{ mainBanner.img_mob }}" alt="">
+			{% endif %}
+
+		</div>
+	</div>
+
+	{% set steps = [
+        {
+
+            description: "Время рассмотрения",
+            description2: 'до 4 часов'
+        },
+        {
+
+            description: "Тип имущества:",
+            description2: 'легковой транспорт, легковой коммерческий транспорт, грузовой транспорт'
+        },
+        {
+
+            description: "Подготовка договоров",
+            description2: 'до 4 часов'
+        },
+        {
+
+            description: "Сумма финансирования",
+            description2: 'до 10 млн ₽'
+        },
+        {
+
+            description: "Аванс",
+            description2: 'от 25%'
+        },
+        {
+
+            description: "Срок лизинга",
+            description2: 'от 12 до 38 месяцев'
+        },
+    ] %}
+	{% set imgFolder = 'express' %}
+	<div class="container my-12 my-md-20">
+		<div class="h1">
+			О программе
+		</div>
+		<div class="row row-gap-6">
+			{% set advantages = [
+                '<b>Время<br>рассмотрения</b><br>до 2 рабочих дней',
+                '<b>Вид имущества:</b><br>оборудование',
+                '<b>Сумма<br>финансирования</b><br>до 100 млн ₽',
+                '<b>Аванс</b><br>от 20%',
+                '<b>Срок лизинга</b><br>от 12 до 60<br>месяцев'
+            ] %}
+			{% set imgFolder = 'equipment' %}
+			{% for advantage in advantages %}
+				<div class="col-12 col-md-6 col-lg-4 col-xl-5-items">
+					<div class="d-flex align-items-center gap-2 px-7 py-8 px-5 bg-light rounded h-100">
+						<div class="col-2 col-sm-3 align-items-center justify-content-center d-flex">
+							<img src="/img/leasing_programs/{{ imgFolder }}/about_program_{{ loop.index }}.svg" class="object-fit-cover mx-auto d-block" alt="">
+						</div>
+						<div class="fs-4 fs-md-3 ms-4">
+							{{ advantage }}
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+
+		</div>
+	</div>
+
+
+	<div class="container my-12 my-md-20">
+		{% include '/inc/form/calculator.twig' %}
+	</div>
+
+	{% set list = [
+        'СОПД',
+        'Паспорт',
+        'Карточка 51 счёта (за последние 12 месяцев)',
+        'Карта партнера',
+        'Выписка по р/с',
+        'Устав (только для ЮЛ)',
+        'Выписка из Реестра акционеров (для АО)',
+        'Справка о кредитах, займах и пр.',
+        'Реестр коммерческих контрактов на исполнении',
+        'БФО за последний завершенный квартал текущего года и<br>
+        предыдущего (для ЮЛ)/Управленческая отчетность за<br
+        >последний завершенный квартал (для ИП)',
+        'ОСВ 02 счета за последние 4 завершенных квартала<br>(для ЮЛ)'
+    ] %}
+	{% set htmlString = '' %}
+	{% for key,val in list %}
+		{% set circle_class = (key + 1) < 10 ? 'px-3' : 'px-2' %}
+		{% set htmlString = htmlString ~ '
+        <div class="d-flex align-items-start gap-5">
+            <div>
+                <div class="bg-primary text-white rounded-circle fw-semibold p-1 ' ~ circle_class ~ '">
+                    ' ~ (key + 1) ~ '
+                </div>
+            </div>
+
+            <div class="my-auto">
+                ' ~ val ~ '
+            </div>
+        </div>'
+        %}
+	{% endfor %}
+
+	{% set mainBanner = {
+        'title': 'Пакет документов<br>для ЮЛ/ИП',
+        'text': '<div class="d-flex flex-column gap-2 mt-7">' ~ htmlString ~ '</div>',
+        'img': 'img/leasing_programs/equipment/banner_main_equipment_2.png',
+        'button': false,
+        'textfs': '4',
+    } %}
+	{% include '/inc/main/main_banner.twig' %}
+
+	<div class="container my-12 my-md-20">
+		<h1 class="h1 mb-3 mb-md-6">
+			Условия
+		</h1>
+		{% set conditions = [
+            {
+                'title': "Лизингополучатель",
+                'text': "Любая форма: АО, ООО, ИП"
+            },
+            {
+                'title': "Тип имущества",
+                'text': "Новое"
+            },
+            {
+                'title': "Срок ведения бизнеса",
+                'text': "Не менее 6 месяцев"
+            },
+            {
+                'title': "Поручительство ЮЛ/ФЛ",
+                'text': "По решению комитета"
+            },
+            {
+                'title': "Валюты для оплаты",
+                'text': "Рубли"
+            },
+            {
+                'title': "Страхование",
+                'text': "Обязательно, на весь срок лизинга. Оплата через ЛК или напрямую в аккредитованную ЛД страховую компанию с предоставлением подтверждающих наличие полиса документов."
+            },
+            {
+                'title': "Досрочное погашение",
+                'text': "Есть возможность, начиная с 7 платежного периода."
+            },
+        ]   %}
+		<div class="overflow-x-auto">
+			<div class="border border-1 table-scroll-wrapper-700">
+				{% for item in conditions %}
+					<div class="row px-0 mx-0 py-5 fs-5 align-items-center {{ not loop.last ? 'border-bottom' : '' }}">
+						<div class="col-1 text-center text-primary">{{ loop.index }}</div>
+						<div class="col-3 fw-semibold">{{item.title }}</div>
+						<div class="col-8">{{ item.text }}</div>
+					</div>
+
+				{% endfor %}
+			</div>
+		</div>
+
+
+	</div>
+
+
+	{% include '/inc/faq/faq.twig' %}
+{% endblock %}

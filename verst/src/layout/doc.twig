@@ -1,0 +1,170 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Электронный документооборот" %}
+
+{% block page %}
+
+    <div class="container my-8 my-sm-12">
+
+        <div class="mb-10">
+            <h1 class="mb-2">
+                Электронный документооборот
+            </h1>
+            <div class="fs-6">
+                С ЭДО — одни преимущества
+            </div>
+        </div>
+
+        {% set advantages = [
+            {
+                'title': 'Быстро',
+                'description': 'Обеспечивает мгновенную передачу документов, позволяя оперативно реагировать и быстро заключать сделки'
+            },
+            {
+                'title': 'Безопасно',
+                'description': 'Использование современных алгоритмов шифрования гарантирует сохранность документов и конфиденциальность документов'
+            },
+            {
+                'title': 'Просто',
+                'description': 'Чтобы подтвердить или отправить документ любому партнеру, нужно сделать всего один клик'
+            },
+            {
+                'title': 'Бесплатно',
+                'description': 'За подключение к системе и вводящие документы платить не нужно'
+            }
+        ] %}
+
+        <div class="d-none d-sm-block">
+            <div class="row">
+                {% for key, item in advantages %}
+                    <div class="col-6 col-sm-3 h-auto">
+                        {% include '/inc/pages/doc/doc_advantages.twig' %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="d-block d-sm-none">
+            <div class="swiper" id="swiperSliderDocPageAdvantages">
+                <div class="swiper-wrapper">
+                    {% for key, item in advantages %}
+                        <div class="swiper-slide h-auto">
+                            {% include '/inc/pages/doc/doc_advantages.twig' %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-20">
+        <div class="bg-light rounded overflow-hidden">
+            <div class="row">
+                <div class="col-12 col-md-5">
+                    <div class="p-5 p-md-10">
+                        <div class="fs-8 fw-semibold mb-5">
+                            С какими документами работаем в ЭДО
+                        </div>
+                        <div class="d-flex flex-column gap-5">
+                            {% set list = [
+                                'Договоры лизинга',
+                                'Дополнительные соглашения',
+                                'Договоры выкупа',
+                                'Счета-фактуры, акты на оказанные услуги',
+                                'Акты сверки',
+                                'Справки о первоначальной стоимости'
+                            ] %}
+                            {% for key,val in list %}
+                                <div class="d-flex align-items-center gap-5">
+                                    <div class="bg-primary text-white rounded-circle fw-semibold p-1 px-3">
+                                        {{ key + 1 }}
+                                    </div>
+                                    <div class="fs-5 fs-md-4">
+                                        {{ val }}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-7">
+                    <img src="/img/doc/banner_lg.png" alt="" class="w-100 d-none d-md-block h-100">
+                    <img src="/img/doc/banner_sm.png" alt="" class="w-100 d-md-none">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container my-20">
+        <div class="h2 mb-4">
+            Как получать документы в ЭДО
+        </div>
+        <div class="d-none d-sm-block">
+            <div class="row py-6">
+                {% set steps = [
+                    {
+                        'number': '1 этап',
+                        'description': 'Скачайте менеджеру, что хотите получать документы в электронной форме'
+                    },
+                    {
+                        'number': '2 этап',
+                        'description': 'Отправьте нам приглашение'
+                    },
+                    {
+                        'number': '3 этап',
+                        'description': 'Обменяйтесь и подписывайте документы онлайн за пару минут'
+                    }
+                ] %}
+                {% for key, item in steps %}
+                    <div class="col-4 h-auto">
+                        {% include '/inc/pages/doc/doc_steps.twig' %}
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <div class="d-block d-sm-none">
+            <div class="swiper" id="swiperSliderDocPageSteps">
+                <div class="swiper-wrapper py-6">
+                    {% for key, item in steps %}
+                        <div class="swiper-slide h-auto">
+                            {% include '/inc/pages/doc/doc_steps.twig' %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="my-10">
+            <div class="col-12 col-lg-8">
+                <div class="row row-gap-5">
+                    <div class="col-12 col-md-6">
+                        <div class="fw-semibold mb-4 fs-6">
+                            Сбис Идентификатор
+                        </div>
+                        <button class="btn px-8 d-flex py-3 align-items-center gap-3 w-100 btn-light fw-normal copy-btn position-relative" data-copy-text="2BE3f6de0e50ec34e2b9229cac2b6c51b65">
+                            <img class="" src="img/icons/doc.svg" alt="">
+                            <span class="copy-btn__text">2BE3f6de0e50ec34e2b9229cac2b6c51b65</span>
+                            <span class="copy-btn__tooltip">Скопировано</span>
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="fw-semibold mb-4 fs-6">
+                            Диадок Идентификатор
+                        </div>
+                        <button class="btn px-8 d-flex py-3 align-items-center gap-3 w-100 btn-light fw-normal copy-btn position-relative" data-copy-text="5f4ce858-81d8-49d0-94ca-7adb5338490a">
+                            <img class="" src="img/icons/doc.svg" alt="">
+                            <span class="copy-btn__text">5f4ce858-81d8-49d0-94ca-7adb5338490a</span>
+                            <span class="copy-btn__tooltip">Скопировано</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% set formTabList = {
+    'form-tab-default-1' : 'Служба качества',
+    'form-tab-default-2' : 'Сопровождение'
+} %}
+
+<div class="container my-20">
+    <div class="bg-light rounded px-5 py-10 px-md-20 py-md-20">
+        <div class="text-center mb-5">
+            <div class="fs-13 fw-semibold lh-sm">
+                Оставьте заявку
+            </div>
+            <div class="fs-md-10 fs-8 mt-md-2 mt-3 text-muted">
+                Помогите нам стать лучше
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3  my-6" id="tab-form" role="tablist">
+            {% for key,val in formTabList %}
+                <button class="btn py-2 px-7 fs-4 btn-outline-primary {% if key == 'form-tab-default-1' %} active {% endif %}"
+                        id="tab-form-btn-{{ key }}" data-bs-toggle="tab" data-bs-target="#tab-form-content-{{ key }}"
+                type="button" role="tab" aria-controls="tab-form-content" aria-selected="true">
+                    {{ val }}
+                </button>
+            {% endfor %}
+
+        </div>
+
+        <div class="tab-content" id="tab-form-content">
+            {% for key,val in formTabList %}
+                <div class="tab-pane fade {% if key == 'form-tab-default-1' %} show active {% endif %}"
+                     id="tab-form-content-{{ key }}"
+                     role="tabpanel"
+                     aria-labelledby="tab-form-content-{{ key }}"
+                     tabindex="{{ key }}">
+                    <form action="" method="post" class="row row-gap-5">
+
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <input type="text" class="form-control" id="" name="name" placeholder="Имя">
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <input type="number" class="form-control" id="" name="inn" placeholder="ИНН">
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-4">
+                            <input type="text" class="form-control" id="" name="phone" placeholder="+7 (">
+                        </div>
+                        <div class="col-12 col-lg-8">
+                            <input type="text" class="form-control" id="" name="comment" placeholder="Комментарий">
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <input type="submit" class="btn btn-primary w-100" value="Отправить заявку">
+                            <div class="fs-3 text-center text-md-start mt-5">
+                                Отправляя заявку, я даю <a class="text-grey" href="#">согласие на обработку персональных данных</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,118 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Калькулятор лизинга" %}
+
+{% block page %}
+
+	{# 2. Калькулятор лизинга #}
+	<div class="container my-12 my-md-15">
+		{% include '/inc/form/calculator.twig' %}
+	</div>
+
+	{# 3. Каталог легковых автомобилей в лизинг #}
+	{% set popularTitle = 'Каталог легковых автомобилей в лизинг' %}
+	{% set popularSubtitle = 'Популярные автомобили в Finsmart' %}
+	{% set showIcons = false %}
+	{% set isSwiper = false %}
+	{% set showPaginator = true %}
+	{% include '/inc/main/popular_offers.twig' %}
+
+	{# 4. Не нашли подходящего авто? #}
+	{% set requestBanner = {
+        'text1': 'Не нашли подходящего авто?',
+        'text2': 'Оставьте заявку и мы найдем то, что вам нужно',
+        'img': 'img/home/request_banner.png',
+        'img_mob': 'img/home/request_banner_mob.png'
+    }%}
+	{% include '/inc/main/request_banner.twig' %}
+
+	{# 5. Преимущества #}
+	<div class="container my-12 my-md-20">
+		<div class="h1">
+			Преимущества
+		</div>
+		<div class="row row-gap-3 row-gap-sm-6">
+			{% set advantages = [
+                '<b>Срок лизинга</b> от 12 до 60 месяцев <b>рассмотрение сделок</b> за 2 часа',
+                '<b>График платежей на выбор</b>: равный, уменьшающийся или сезонный',
+                '<b>Полное сопровождение:</b> сделки менеджером <b>Аванс</b> от 0%',
+                '<b>Постпродажная поддержка:</b> консультирование по финансовым вопросам'
+            ] %}
+			{% set imgFolder = 'advantages_main' %}
+			{% include '/inc/main/advantages.twig' %}
+		</div>
+	</div>
+
+	{# 6. Оставьте заявку и мы предложим вам оптимальные условия #}
+	<div class="container my-12 my-md-20">
+		<div class="bg-light rounded px-5 py-10 px-md-20 py-md-20">
+			<div class="text-center mb-5">
+				<div class="fs-13 fw-semibold lh-sm">
+					Оставьте заявку и мы предложим вам оптимальные условия
+				</div>
+				<div class="fs-md-10 fs-8 mt-md-2 mt-3 text-muted">
+					Отправка заявки не обязывает вас оформлять лизинг
+				</div>
+			</div>
+			{% include '/inc/form/form_tabs_default.twig' %}
+		</div>
+	</div>
+
+	{# 7. Программы #}
+	<div class="container my-12 my-md-20">
+		<div class="h1">
+			Программы
+		</div>
+		{% include '/inc/main/programs_all.twig' %}
+	</div>
+
+	{# 8. Этапы оформления #}
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-2 mb-md-5">
+			Этапы оформления
+		</div>
+		{% set steps = [
+            {
+                number: "1 этап",
+                description: "Оставьте заявку"
+            },
+            {
+                number: "2 этап",
+                description: "Согласуйте детали с менеджером"
+            },
+            {
+                number: "3 этап",
+                description: "Предоставьте документы"
+            },
+            {
+                number: "4 этап",
+                description: "Подпишите договор"
+            },
+            {
+                number: "5 этап",
+                description: "Получите авто"
+            }
+        ] %}
+		<div class="row row-gap-4 row-gap-sm-8 row-cols-1 row-cols-md-3 row-cols-lg-5">
+			{% for key, item in steps %}
+				<div class="h-auto">
+					{% include '/inc/pages/home/home_steps.twig' %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+	{# 9. 2 абзаца с текстом #}
+	<div class="container my-12 my-md-20">
+		<p>
+			Лизинг легковых автомобилей — это удобный способ приобретения транспортного средства для юридических лиц и индивидуальных предпринимателей. С помощью лизинга вы можете получить автомобиль в пользование без необходимости сразу оплачивать его полную стоимость. Это особенно выгодно для бизнеса, так как позволяет оптимизировать налоговую нагрузку и сохранить оборотные средства.
+		</p>
+		<p>
+			Наша компания предлагает широкий выбор легковых автомобилей в лизинг с гибкими условиями финансирования. Мы работаем с различными марками и моделями, предлагаем индивидуальные программы лизинга и обеспечиваем полное сопровождение сделки на всех этапах. Рассчитайте предварительный размер ежемесячного платежа с помощью нашего калькулятора лизинга.
+		</p>
+	</div>
+
+	{# 10. Полезно знать #}
+	{% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "О нас" %}
+
+{% block page %}
+
+
+    <div class="container my-4 my-md-11">
+        <div class="bg-light rounded">
+            <div class="row align-items-center align-items-md-stretch">
+                <div class="col-12 col-md-6 position-relative z-2">
+                    <div class="p-8 p-md-15">
+                        <h1>
+                            Умный подход к бизнес-задачам
+                        </h1>
+                        <div class="col-lg-11">
+                            С другой стороны реализация намеченных плановых заданий позволяет оценить значение позиций,
+                            занимаемых участниками в отношении поставленных задач классных.
+                        </div>
+
+                        <div class="d-flex mt-10 flex-column gap-5 w-100 w-md-75">
+                            <a href="/catalog.html" class="btn py-3 py-md-5 btn-primary fw-normal fs-5 fs-md-4">
+                                Новые легковые автомобили
+                            </a>
+                            <a href="/catalog.html" class="btn py-3 py-md-5 btn-secondary text-white fw-normal fs-5 fs-md-4">
+                                Авто и техника с пробегом
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 position-relative">
+                    <img class="w-100 d-none d-md-block h-100 rounded-end object-fit-cover object-position-left" src="/img/about-us/about_banner.png" alt="">
+                    <img class="w-100 d-md-none h-100 rounded-bottom about-us__banner-mobile" src="/img/about-us/about_banner_mob.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-20">
+        <h2 class="mb-5">
+            О нас
+        </h2>
+        <div class="bg-light rounded">
+            <div class="row align-items-stretch">
+                <div class="col-12 col-md-6 d-flex">
+                    <div class="p-8 p-md-15">
+                        <h2>
+                            Мы — современная, динамично развивающаяся лизинговая компания
+                        </h2>
+                        <div>
+                            <p>
+                                Работаем с малым, средним бизнесом и ИП. Специализируемся на легковом и грузовом
+                                транспорте, а также на спецтехнике и оборудовании.
+                            </p>
+                            <p>
+                                У нас каждый клиент получает кастомизированные финансовые условия, которые помогают
+                                закрывать бизнес-потребности с минимальными первоначальными вложениями.
+                            </p>
+                            <p>
+                                Наша сила — скорость принятия решений и совершения сделки. Мы рассматриваем заявления о
+                                предоставлении лизинга в течение суток, а по некоторым программам всего за 4 часа и по 2
+                                документам.
+                            </p>
+                            <h3>
+                                Наша миссия
+                            </h3>
+                            <p>
+                                Наша миссия — создавать гибкие и эффективные финансовые решения, подходящие каждому
+                                клиенту по всем параметрам.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 ps-0 d-none d-md-block about-us__image-wrapper overflow-visible">
+                    <img class="w-100 h-100 rounded-end object-fit-cover" src="/img/about-us/about_about.png" alt="">
+                </div>
+                <div class="d-md-none aboutMobBanner">
+                    <img class="rounded-bottom" src="/img/about-us/about_mob.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-20">
+        <h2 class="mb-5">
+            Неизменно следуем принципам
+        </h2>
+
+        <div class="d-flex flex-column gap-10">
+            {% set arrPrinciples = [
+                {
+                    'title': 'Прислушиваемся к бизнесу',
+                    'content': 'Мы относимся к клиентам так, как хотим, чтобы относились к нам. Поэтому доверие и прозрачность для нас важнее регламента. Вслушиваемся в желания клиента и делаем всё, чтобы найти решение, которое действительно подходит.'
+                },
+                {
+                    'title': 'Открыты к новому',
+                    'content': 'Мир вокруг постоянно меняется — и мы идем в ногу с этими изменениями. Всегда следим за последними тенденциями и передовыми технологиями, чтобы своевременно обновлять наш сервис и делать его ещё лучше. Мы открыты для новых идей, готовы к смелым решениям и верим, что совместно с нашими клиентами и партнёрами мы сможем достичь невероятных высот.'
+                },
+                {
+                    'title': 'Видим цель — не видим препятствий',
+                    'content': 'Мы готовы к любым вызовам. Для нас не существует «невыполнимых задач». Есть задачи, которые требуют чуть больше усилий и нестандартного подхода. Для этого у нас есть профессиональная команда, которая готова их решать.'
+                }
+            ] %}
+            {% for key, val in arrPrinciples %}
+                <div class="row bg-light rounded align-items-stretch principles__row">
+                    <div class="col-12 col-md-6 col-lg-8 d-flex principles__content">
+                        <div class="p-5 py-8 p-md-15 py-lg-20">
+                            <div class="h3 fw-semibold">
+                                {{ val.title }}
+                            </div>
+                            <div>
+                                {{ val.content }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 p-0 principles__image-wrapper">
+                        <img class="w-100 h-100 rounded-end object-fit-cover d-none d-md-block"
+                             src="/img/about-us/principles_{{ key }}.png" alt="">
+                        <img class="w-100 h-100 rounded-bottom object-fit-cover d-md-none"
+                             src="/img/about-us/principles_mob_{{ key }}.png" alt="">
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="container my-20 mb-14">
+        <h2>
+            Лизинг под ваши планы
+        </h2>
+        <div class="fs-8 mb-5">
+            Мы представляем следующие виды лизинга:
+        </div>
+
+
+        {% set advantages = [
+            {
+                'title': 'Финансовый',
+                'description': 'Имущество покупается непосредственно под лизингополучателя, с обязательным последующим выкупом.'
+            },
+            {
+                'title': 'Возвратный',
+                'description': 'Лизингополучатель оформляет в лизинг своё же имущество для привлечения финансовых средств в оборот компании.'
+            },
+            {
+                'title': 'Льготный',
+                'description': 'Лизинг с участием госпрограмм.'
+            }
+        ] %}
+
+        <div class="row">
+            {% for key, item in advantages %}
+                <div class="col-12 col-sm-6 col-md-4 h-auto mb-6">
+                    {% include '/inc/pages/about_us/about_us_advantages.twig' %}
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="container my-20">
+        <h2 class="mb-5">
+            С комфортом для бизнеса
+        </h2>
+        <div class="row row-gap-3 row-gap-sm-6">
+            {% set advantages = [
+                '<b>Срок лизинга</b> от 12 до 60 месяцев<br><b>рассмотрение сделок</b> за 2 часа',
+                '<b>График платежей на выбор</b>: равный, умень шающийся или сезонный',
+                '<b>Полное сопровождение:</b> сделки менеджером<br><b>Аванс</b> от 0%',
+                '<b>Постпродажная поддержка:</b> консультирование по финансовым вопросам'
+            ] %}
+            {% set imgFolder = 'advantages_main' %}
+            {% include '/inc/main/advantages.twig' %}
+
+        </div>
+    </div>
+
+
+    <div class="container my-20">
+        <h2 class=" mb-5">
+            Руководство компании
+        </h2>
+        {% set arrTeam = [
+            {
+                'title': 'Шакиров Дамир',
+                'desc' : 'Финансовый директор'
+            },
+            {
+                'title': 'Шагеева Гулия',
+                'desc' : 'Генеральный директор'
+            }
+        ] %}
+        <div class="swiper" id="swiperAboutUsPageTeam">
+            <div class="swiper-wrapper">
+                {% for key, val in arrTeam %}
+                    <div class="swiper-slide position-relative overflow-hidden rounded">
+                        <img class="rounded w-100 object-fit-cover" src="/img/about-us/team_{{ key }}.png" alt="">
+                        <div class="team-gradient position-absolute text-white text-center p-5 p-md-8 w-100 d-flex flex-column gap-2 bottom-0">
+                            <div class="fw-semibold fs-8">
+                                {{ val.title }}
+                            </div>
+                            <div>
+                                {{ val.desc }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+    {% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

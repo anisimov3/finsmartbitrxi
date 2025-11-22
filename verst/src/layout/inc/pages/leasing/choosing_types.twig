@@ -1,0 +1,21 @@
+<div class="row row-gap-6 mt-8">
+
+	{% for type in leasingTypes %}
+		<div class="col-12 col-md-4">
+			<div
+				class="d-flex flex-column bg-light rounded p-9 h-100">
+				<!-- h-100 + flex-column -->
+				<div class="col-2 w-100">
+					<img src="/img/{{ leasingMainFolder }}/icon_type_{{ loop.index }}.svg" class=" object-fit-contain" alt="" style="max-width: 6em; height: 3em; object-fit: contain">
+				</div>
+				<div class="col-12 fs-12 fw-normal fw-md-semibold mb-1 mt-3 my-md-3">{{ type.title }}</div>
+				<div class="col-12 fs-4 fs-md-3 mb-6 mb-md-11">
+					{{ type.text }}
+				</div>
+				<div class="mt-auto col-7 col-md-12 col-lg-9 col-xl-7">
+					<a href="{{ type.link }}" type="submit" class="btn btn-primary fw-normal fs-4 d-block w-100 w-md-auto">Перейти в раздел</a>
+				</div>
+			</div>
+		</div>
+	{% endfor %}
+</div>

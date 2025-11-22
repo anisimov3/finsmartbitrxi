@@ -1,0 +1,27 @@
+<div class="container mt-4 mb-9 my-md-9">
+	<div class="w-100 bg-light pt-0 pt-md-16 ps-0 ps-md-13 pb-0 pb-md-20 rounded overflow-hidden position-relative">
+		<div class="d-flex flex-column gap-2 position-relative z-1 p-8 p-md-0">
+			<div>
+				<div class="fw-semibold mb-1 fs-12 lh-sm mb-2 ltTitle">
+					{{ mainBanner.title }}
+				</div>
+				{% if mainBanner.img_mob %}
+					<div class="fs-{{mainBanner.textfs}} rounded pe-24 pe-md-0 ltText">
+						{{ mainBanner.text }}
+					</div>
+				{% else %}
+					<div class="fs-{{mainBanner.textfs}} rounded">
+						{{ mainBanner.text }}
+					</div>
+				{% endif %}
+			</div>
+			<div class="mt-4 mt-md-11 {{ mainBanner.button == true ? '' : 'd-none' }}">
+				<input type="submit" class="btn btn-primary px-8 px-md-21 fw-normal fs-4 d-block mb-5" value="Оставить заявку">
+			</div>
+		</div>
+		<img class="d-none d-md-block h-100 position-absolute object-fit-contain top-0 z-0 ltManBanner" src="{{ mainBanner.img }}" alt="">
+		{% if mainBanner.img_mob %}
+			<img class="d-block d-md-none w-100 position-relative object-fit-contain z-0 ltManBannerMob" src="{{ mainBanner.img_mob }}" alt="">
+		{% endif %}
+	</div>
+</div>

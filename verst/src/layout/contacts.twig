@@ -1,0 +1,370 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Контакты" %}
+
+{% block page %}
+
+    <div class="container my-8 my-sm-15">
+
+        <div class="mb-6 mb-md-10">
+            <h1 class="mb-2">
+                Контакты
+            </h1>
+            {# Подзаголовок только для десктопа #}
+            <div class="fs-6 d-none d-md-block">
+                Где расположен главный офис
+            </div>
+        </div>
+
+        {# Мобильная версия: блок контактов (телефон, почта, соцсети) #}
+        <div class="d-block d-md-none mb-10">
+            <div class="d-flex flex-column gap-4">
+                {# Телефон #}
+                <div>
+                    <div class="mb-3 fs-6">Телефон</div>
+                    <a href="tel:88007001071" class="btn btn-light w-100 d-flex align-items-center justify-content-center gap-4 px-5 py-4 text-center text-decoration-none">
+                        <img src="img/icons/phone.svg" alt="" style="width: 24px; height: 24px;">
+                        <span class="fs-8 fw-normal">8-800-700-10-71</span>
+                    </a>
+                </div>
+                
+                {# Почта #}
+                <div>
+                    <div class="mb-3 fs-6">Почта</div>
+                    <a href="mailto:info@finsmart.ru" class="btn btn-light w-100 d-flex align-items-center justify-content-center gap-4 px-5 py-4 text-center text-decoration-none">
+                        <img src="img/icons/mail.svg" alt="" style="width: 24px; height: 24px;">
+                        <span class="fs-8 fw-normal">info@finsmart.ru</span>
+                    </a>
+                </div>
+                
+                {# Соцсети #}
+                <div>
+                    <div class="mb-3 fs-6">Наши соцсети</div>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                            <img src="img/icons/vk.svg" alt="" style="width: 42px; height: 42px;">
+                        </a>
+                        <a href="#" class="btn btn-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                            <img src="img/icons/tg.svg" alt="" style="width: 42px; height: 42px;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Подзаголовок для мобильной версии #}
+        <div class="d-block d-md-none mb-4">
+            <div class="fs-8 fw-semibold">
+                Где расположен главный офис
+            </div>
+        </div>
+
+        <div class="rounded bg-light p-4 pb-0 pb-md-4 overflow-hidden generalOffice">
+            <div class="row row-gap-0 row-gap-md-4">
+                <div class="col">
+                    <div class="p-2 p-md-6 px-mb-8 d-flex flex-column gap-5">
+                        <img class="contacts_icons" src="img/icons/flag.svg" alt="">
+                        <div class="fs-5">
+                            <div class="fw-bold mb-2">
+                                г. Казань,
+                            </div>
+                            <div>
+                                420111, Республика Татарстан, ул. Чернышевского д. 28
+                            </div>
+                        </div>
+                        <div class="fs-5 fs-md-3">
+                            <span class="fw-bold">Режим работы: </span> Понедельник – пятница, 9:00 – 18:00
+                        </div>
+                        <div class="d-md-flex d-none flex-wrap gap-4">
+                            <button class="btn btn-white d-flex gap-3 px-5 py-3 copy-btn position-relative" data-copy-text="8-800-700-10-71">
+                                <img class="" src="img/icons/doc.svg" alt="">
+                                <span class="copy-btn__text">8-800-700-10-71</span>
+                                <span class="copy-btn__tooltip">Скопировано</span>
+                            </button>
+                            <button class="btn btn-white d-flex gap-3 px-5 py-3 copy-btn position-relative" data-copy-text="info@finsmart.ru">
+                                <img class="" src="img/icons/doc.svg" alt="">
+                                <span class="copy-btn__text">info@finsmart.ru</span>
+                                <span class="copy-btn__tooltip">Скопировано</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-5 p-4 position-relative overflow-hidden contact-map-container">
+                    <button class="btn btn-white position-absolute bg-white p-3 px-4" style="right: 1.5em; top: 1.5em">
+                        <img class="" src="img/icons/location.svg" alt="">
+                    </button>
+                    <img class="h-100 m-0 object-fit-cover img-fluid" src="/img/contacts/map_preview.png" alt="">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="container my-15">
+        <div class="h2">
+            Офисы в других городах
+        </div>
+        <div class="row row-gap-5">
+            {% set locations = [
+                {
+                    'name': 'Екатеринбург',
+                    'address': '620026, Свердловская область, ул. Белинского, д. 85, офис 701',
+                    'schedule': 'Понедельник - пятница: 9:00 - 18:00'
+                },
+                {
+                    'name': 'Москва',
+                    'address': '109824, Московская область, ул. Гончарная, 20/1, оф. 318',
+                    'schedule': 'Понедельник - пятница: 9:00 - 18:00'
+                },
+                {
+                    'name': 'Набережные Челны',
+                    'address': '423812, Республика Татарстан, пр-кт Раиса Беляева, 25, этаж 2, офис 8',
+                    'schedule': 'Понедельник - пятница: 9:00 - 18:00'
+                },
+                {
+                    'name': 'Нижний Новгород',
+                    'address': '603000, Нижегородская область, ул. Большая Печёрская д. 40, БЦ "Mont Blanc", офис 1',
+                    'schedule': 'Понедельник - пятница: 9:00 - 18:00'
+                },
+                {
+                    'name': 'Новосибирск',
+                    'address': '630112, Новосибирская область, ул. Орджоникидзе, д. 242, офис 514',
+                    'schedule': 'Понедельник - пятница: 9:00 - 18:00'
+                }
+            ] %}
+            {% for key,val in locations %}
+                <div class="col-12 col-md-6">
+                    <div class="rounded bg-light p-4 pb-0 pb-md-4 overflow-hidden position-relative h-100">
+
+                        <div class="p-2 pb-5 px-mb-8 pb-md-2 d-flex flex-column gap-3">
+                            <img class="contacts_icons" src="img/icons/flag.svg" alt="">
+                            <div class=" fs-5">
+                                <div class="fw-bold mb-0 mt-2 mb-md-2 mt-md-2">
+                                    {{ val.name }}
+                                </div>
+                                <div>
+                                    {{ val.address }}
+                                </div>
+                            </div>
+                            <div class="fs-5 fs-md-3">
+                                <span class="fw-bold">Режим работы: </span> {{ val.schedule }}
+                            </div>
+
+                        </div>
+
+                        <button class="btn btn-white position-absolute bg-white rounded-circle p-3 px-4"
+                                style="right: 1.5em; top: 1.5em">
+                            <img class="" src="img/icons/location.svg" alt="">
+                        </button>
+
+
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="col-12 col-md-6">
+                <div class="w-100 h-100 bg-secondary p-5 p-md-8 rounded overflow-hidden position-relative">
+                    <div class="d-flex flex-column gap-2 position-relative z-1 d-inline-block">
+                        <div class="d-flex d-md-block flex-wrap justify-content-space-between gap-20 w-80">
+                            <div>
+                                <div class="fs-8 fs-md-6 fw-bold text-white mb-2">
+                                    Работаем по всей России
+                                </div>
+                                <div class="fs-6 fs-md-4 me-50 me-md-0 text-white contactRequestBlock">
+                                    Оставьте заявку и мы свяжемся<br>
+                                    с вами, чтобы уточнить подробности
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <input type="submit" class="btn btn-primary px-10 fw-normal fs-4 d-block" value="Оставить заявку">
+                            </div>
+                        </div>
+                    </div>
+                    <img  class="h-100 position-absolute object-fit-contain top-0 z-0 contactBanner" src="/img/contacts/city_list_cta.png" alt="">
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="container my-15 d-none d-md-block">
+        <img src="/img/contacts/map_big.png" alt="" class="w-100">
+    </div>
+
+    <div class="container my-15">
+        <h2 class="mb-3 mb-md-5">
+            Реквизиты компании
+        </h2>
+        {% set orgList = [
+            {
+                'title': 'Полное наименование организации',
+                'text': 'Общество с ограниченной ответственностью «ФИНСМАРТ»'
+            },
+            {
+                'title': 'ИНН / КПП',
+                'text': '1657253970/165701001'
+            },
+            {
+                'title': 'Сбис Идентификатор',
+                'text': '2BE3f6de0e50ec34e209229cac2b6e51b65'
+            },
+            {
+                'title': 'Диадок Идентификатор',
+                'text': '5f4ce858-8fd8-49d0-9dca-7adb5338490a'
+            },
+            {
+                'title': 'ОГРН / Дата присвоения',
+                'text': '1191690040288 / 08.05.2019'
+            },
+            {
+                'title': 'Почтовый адрес',
+                'text': '420202, г. Казань, а/я 95'
+            },
+            {
+                'title': 'Email',
+                'text': 'info@finsmart.ru'
+            },
+            {
+                'title': 'Телефон',
+                'text': '8-800-700-10-71'
+            },
+            {
+                'title': 'Юридический адрес',
+                'text': '420094, Республика Татарстан, г. Казань, ул. Короленко, д. 44, офис 2/1'
+            }
+        ] %}
+        <div class="row row-gap-4 requisites-list" data-section="orgList">
+            {% for key,val in orgList %}
+                <div class="col-12 col-md-4">
+                    <div class="rounded h-100 bg-light p-1 p-md-4 pb-0 pb-md-4 position-relative">
+
+                        <div class="p-5 h-100 px-mb-8 d-flex flex-column justify-content-between gap-3">
+                            <div class="fs-5 pe-10 fw-bold mb-2 requisites-title">
+                                {{ val.title }}
+                            </div>
+                            <div class="requisites-value">
+                                {{ val.text }}
+                            </div>
+                        </div>
+
+                        <button class="btn btn-white position-absolute bg-white rounded-circle d-flex align-items-center justify-content-center p-4 copy-icon-btn" style="right: 1.5em; top: 1.5em; width:50px; height:50px;" data-copy-text="{{ val.text }}">
+                            <img class="" src="img/icons/doc.svg" alt="" style="width:20px; height:20px;">
+                            <span class="copy-btn__tooltip">Скопировано</span>
+                        </button>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="d-flex my-6 justify-content-center">
+            <button class="btn btn-primary px-15 copy-all-btn position-relative" data-copy-section="orgList">
+                Скопировать полностью
+                <span class="copy-btn__tooltip">Скопировано</span>
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="container my-15">
+        <h2 class="mb-3 mb-md-5">
+            Банковские реквизиты
+        </h2>
+        {% set bankDetails = [
+            {
+                'title': 'Расчетный счет',
+                'text': '40701810729070000158'
+            },
+            {
+                'title': 'БИК банка',
+                'text': '42202824'
+            },
+            {
+                'title': 'Наименование банка',
+                'text': 'Филиал «Нижегородский» АО «Альфа Банк»'
+            },
+            {
+                'title': 'Генеральный директор',
+                'text': 'Шагеева Гулия Тагировна (действует на основании Устава)'
+            },
+            {
+                'title': 'Корреспондентский счет',
+                'text': '30101810200000000824'
+            },
+            {
+                'title': 'Главный бухгалтер',
+                'text': 'Пудофеева Елена Владимировна'
+            }
+        ] %}
+        <div class="row row-gap-4 requisites-list" data-section="bankDetails">
+            {% for key,val in bankDetails %}
+                <div class="col-12 col-md-4">
+                    <div class="rounded h-100 bg-light p-1 p-md-4 pb-0 pb-md-4 position-relative">
+
+                        <div class="p-5 h-100 px-mb-8 d-flex flex-column justify-content-between gap-3">
+                            <div class="fs-5 pe-10 fw-bold mb-2 requisites-title">
+                                {{ val.title }}
+                            </div>
+                            <div class="requisites-value">
+                                {{ val.text }}
+                            </div>
+                        </div>
+
+                        <button class="btn btn-white position-absolute bg-white rounded-circle d-flex align-items-center justify-content-center p-4 copy-icon-btn" style="right: 1.5em; top: 1.5em; width:50px; height:50px;" data-copy-text="{{ val.text }}">
+                            <img class="" src="img/icons/doc.svg" alt="" style="width:20px; height:20px;">
+                            <span class="copy-btn__tooltip">Скопировано</span>
+                        </button>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex my-6 justify-content-center">
+            <button class="btn btn-primary px-15 copy-all-btn position-relative" data-copy-section="bankDetails">
+                Скопировать полностью
+                <span class="copy-btn__tooltip">Скопировано</span>
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="container my-15">
+        <h2 class="mb-3 mb-md-5">
+            Карта партнера
+        </h2>
+
+        <div class="bg-light p-5 px-md-10 rounded d-flex flex-wrap align-items-center justify-content-between gap-6 gap-md-10">
+            <div class="col-12 col-md-8 d-flex align-items-center gap-8">
+                <div>
+                    <img src="/img/icons/icon_pdf.svg" alt="">
+                </div>
+                <div class="fw-normal fw-md-semibold">
+                    КП Общество с ограниченной ответственностью «ФИНСМАРТ»
+                </div>
+            </div>
+            <div class="col d-flex justify-content-center justify-content-md-end">
+                <button class="btn btn-primary fs-4 fw-semibold p-2 px-9 d-flex align-items-center">
+                    Скачать
+                    <img class="ms-3" src="/img/contacts/dounload_icon.svg" alt="">
+
+{#                    <i class="fa-regular fa-circle-down">#}
+{#                        <img src="/img/contacts/dounload_icon.svg" alt="">#}
+{#                    </i>#}
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    {% include '/inc/form/form_tabs_second.twig' %}
+
+    {% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

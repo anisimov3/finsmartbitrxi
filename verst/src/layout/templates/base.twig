@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=360, initial-scale=1.0">
+
+    {#
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="msapplication-TileColor" content="#fffff">
+    <meta name="theme-color" content="#fffff">
+    #}
+
+    <meta name="description" content="{{ description }}">
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="./css/app.min.css{% if version %}?v={{ version }}{% endif %}">
+</head>
+
+<body>
+<div class="template">
+
+    {% set globalCatalogCategories = [
+        {
+            'title': 'Авто и техника с пробегом',
+            'link': '#'
+        },
+        {
+            'title': 'Легковые',
+
+            'link': '#'
+        },
+        {
+            'title': 'Грузовые',
+            'link': '#'
+        },
+        {
+            'title': 'Коммерческие',
+            'link': '#'
+        },
+        {
+            'title': 'Спецтехника',
+            'link': '#'
+        },
+        {
+            'title': 'С/х техника',
+            'link': '#'
+        },
+        {
+            'title': 'Оборудование',
+            'link': '#'
+        },
+        {
+            'title': 'Автобусы',
+            'link': '#'
+        }
+    ] %}
+    {% include "../inc/main/header.twig" %}
+
+
+    {% block page %}{% endblock %}
+
+    {% include "../inc/main/footer.twig" %}
+    {% include "../inc/main/modal.twig" %}
+
+</div>
+
+<script src="./js/app.min.js{% if version %}?v={{ version }}{% endif %}"></script>
+</body>
+</html>

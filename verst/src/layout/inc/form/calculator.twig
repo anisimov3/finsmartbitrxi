@@ -1,0 +1,125 @@
+{% set calculator = [
+    {
+        'title': 'Стоимость предмета лизинга',
+        'value': '5000000',
+        'min': '1000000',
+        'max': '50000000',
+        'step': '100000',
+        'id': 'itemCost',
+        'rangeLabels': ['1 млн', '25 млн', '50 млн'],
+        'format': 'money'
+    },
+    {
+        'title': 'Первоначальный взнос',
+        'value': '250000',
+        'min': '1000',
+        'max': '5000000',
+        'step': '1000',
+        'id': 'initialPayment',
+        'rangeLabels': ['1 тыс', '2 млн', '5 млн'],
+        'format': 'money'
+    },
+    {
+        'title': 'Срок лизинга',
+        'value': '15 месяцев',
+        'min': '6',
+        'max': '60',
+        'step': '1',
+        'id': 'leaseTerm',
+        'rangeLabels': ['6 мес', '36 мес', '60 мес'],
+        'format': 'month'
+    }
+] %}
+<div class="calculator_wrap">
+    <div class="h1">
+        Калькулятор лизинга
+    </div>
+    <div class="h2 fw-normal">
+        Рассчитайте предварительный размер ежемесячного платежа по лизингу
+    </div>
+
+    <div class="py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <form class="row">
+                    <div class="col-lg-5 mb-11 mb-sm-0">
+                        <div class="pe-lg-9 d-flex flex-column justify-content-between h-100 gap-10">
+                            {% for item in calculator %}
+                                <div class="section">
+                                    <div class="calculator__item bg-light">
+                                        <div class="ms-8 pt-4 pb-2">
+                                            <div class="fs-3 mb-2 lh-1">{{ item.title }}</div>
+                                            <div class="value-display fs-6 lh-1 fw-bold" id="{{ item.id }}Value"  data-format="{{ item.format }}">{{ item.value }}</div>
+                                        </div>
+                                        <input type="range" class="form-range custom-range" min="{{ item.min }}" max="{{ item.max }}" step="{{ item.step }}" value="{{ item.value }}" id="{{ item.id }}">
+                                    </div>
+
+                                    <div class="range-labels d-flex justify-content-between mt-2">
+                                        {% for label in item.rangeLabels %}
+                                            <span>{{ label }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="rounded-2 py-10 py-sm-15 px-5 px-sm-15 bg-light d-flex flex-column justify-content-between gap-8">
+                            <div class="ps-sm-4 row">
+                                <div class="fs-6 mb-sm-1 text-center text-sm-start mb-3">Ежемесячный платеж</div>
+                                <div class="d-flex col-12 col-sm-6 justify-content-between">
+                                    <div class="col-2 p-0 border-0 text-center d-flex justify-content-start" id="decrement">
+                                        <img src="img/main/minus.svg" class="h-100" alt="" type="button">
+                                    </div>
+                                    {#                                <input type="text"#}
+                                    {#                                       class="col-5 col-sm-8 fw-bold text-body lh-1 fs-12 border-0 text-center display-value bg-light p-0"#}
+                                    {#                                       id="everMonthPaymentDisplay" readonly>#}
+                                    <div id="everMonthPaymentDisplay" class="col col-sm-8 fw-bold text-body lh-1 fs-17 fs-sm-10 border-0 text-center bg-light p-0"></div>
+                                    <input type="number" class="visually-hidden border-0 text-center" id="everMonthPayment"
+                                           step="1000" value="5000000" min="1000" readonly>
+                                    <div class="col-2 p-0 border-0 text-center d-flex justify-content-end" id="increment">
+                                        <img src="img/main/plus.svg" class="h-100" alt="" type="button">
+                                    </div>
+                                </div>
+                            </div>
+                            {% set calculateData = [
+                                {
+                                    'title': 'Сумма договора лизинга',
+                                    'sum': '6 000 000 ₽'
+                                },
+                                {
+                                    'title': 'Экономи по налогам',
+                                    'sum': '1 300 000 ₽'
+                                },
+                                {
+                                    'title': 'Затраты с учетом экономии',
+                                    'sum': '4 700 000 ₽'
+                                }
+                            ] %}
+                            <div class="d-flex me-o me-sm-5 row g-3">
+                                {% for item in calculateData %}
+                                    <div class="col-sm-4 col-12">
+                                        <div class="calculator_calculate m-auto h-100 text-white bg-primary py-6 px-4 py-sm-5 fw-semibold me-sm-2">
+                                            <div class="fs-4 fs-sm-3 lh-1 fw-semibold mb-3">{{item.title}}</div>
+                                            <div class="fs-8 fs-sm-6">{{item.sum}}</div>
+                                        </div>
+                                    </div>
+
+                                {% endfor %}
+                            </div>
+                            <div class="d-flex flex-column flex-sm-row gap-4">
+                                <input type="submit" class="btn bg-secondary fs-3 px-8 fw-semibold " value="Оставить заявку">
+                                <div class="d-flex">
+                                    <div class="text-center text-sm-start m-auto m-sm-auto lh-1 fs-3 fw-semibold">*Оставьте заявку и менеджер свяжется<br>с вами и расскажет все условия</div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

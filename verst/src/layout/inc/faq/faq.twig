@@ -1,0 +1,63 @@
+<div class="bg-light py-10 py-md-20 w-100">
+    <div class="container">
+        <div class="h1">
+            Полезно знать
+        </div>
+
+        {% set faqTabsList = [
+            'Общие вопросы','Оформление','Страхование','Сопровождение'
+        ] %}
+        <div class="tab_faq d-flex flex-wrap gap-3  my-6" id="tab-faq" role="tablist">
+            {% for key,val in faqTabsList %}
+                <button class="btn text-hover-red py-2 px-7 fs-4 btn-outline-primary {% if key == 0 %}active{% endif %}"
+                        id="tab-faq-btn-{{ key }}" data-bs-toggle="tab" data-bs-target="#tab-faq-content-{{ key }}"
+                        type="button" role="tab" aria-controls="tab-faq-content" aria-selected="true">
+                    {{ val }}
+                </button>
+            {% endfor %}
+        </div>
+        {% set faqAccordion = [
+            'Какие документы потребуются?',
+            'Кто может оформить лизинг?',
+            'Что можно приобрести в лизинг?',
+            'В каких городах можно оформить лизинг?',
+            'Как подать заявку на автомобиль, если его нет в каталоге?'
+        ] %}
+        <div class="tab-content" id="tab-faq-content">
+            {% for key,val in faqTabsList %}
+                <div class="tab-pane fade  {% if key == 0 %}show active{% endif %}" id="tab-faq-content-{{ key }}"
+                     role="tabpanel"
+                     aria-labelledby="tab-faq-content-{{ key }}"
+                     tabindex="{{ key }}">
+
+                    <div class="accordion accordion-flush" id="faq-accordion-{{ key }}">
+                        {% for k,v in faqAccordion %}
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <button class="accordion-button fw-semibold collapsed fs-5 fs-md-4" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#faq-accordion-{{ k }}-{{ key }}" aria-expanded="false"
+                                            aria-controls="faq-accordion-{{ k }}-{{ key }}">
+                                        {{ v }}
+                                    </button>
+                                </div>
+                                <div id="faq-accordion-{{ k }}-{{ key }}" class="accordion-collapse collapse">
+                                    <div class="accordion-body pt-5 fs-5 fs-md-4">
+                                        <p>
+                                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci aliquid,
+                                            assumenda beatae dolor eos ex excepturi expedita incidunt non nulla
+                                            obcaecati officia officiis omnis pariatur quaerat quibusdam quisquam sequi
+                                            sit?
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+

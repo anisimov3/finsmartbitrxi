@@ -1,0 +1,58 @@
+{% set programs = [
+    {
+        'title': "Экспресс",
+        'text1': "Когда нужно очень срочно",
+        'text2': "Рассмотрим за 4 часа по 2 документам<br>
+                          Аванс: от 20%<br>
+                          Вид имущества: ЛТ, ЛКТ<br>
+                          Сумма финансирования: до 10 млн ₽",
+        'url': "/express.html"
+    },
+    {
+        'title': "Стандарт",
+        'text1': "Для тех, у кого всё по плану",
+        'text2': "Рассмотрим за 1 день<br>
+                          Аванс: от 0%<br>
+                          Вид имущества: ЛТ, ЛКТ, КТ, СЦ <br>
+                          Сумма финансирования: без ограничений",
+        'url': "/standard.html"
+    },
+    {
+        'title': "Лизинг оборудования",
+        'text1': "Когда пришло время расширяться",
+        'text2': "Рассмотрим до 2 рабочих дней<br>
+                          Аванс: от 20%<br>
+                          Вид имущества: оборудование<br>
+                          Сумма финансирования: до 100 млн ₽",
+        'url': "/equipment.html"
+    },
+    {
+        'title': "Льготный лизинг",
+        'text1': "Выплата аванса за счет государства",
+        'text2': "Рассмотрим до 4 часов<br>
+                          Аванс: от 0%<br>
+                          Вид имущества: ЛТ<br>
+                          Сумма финансирования: до 5 млн ₽",
+        'url': "/preferent.html"
+    },
+] %}
+
+<div class="row row-gap-6 d-none d-md-flex">
+    {% for item in programs %}
+        <div class="col-6">
+            {% include '/programms.twig' %}
+        </div>
+    {% endfor %}
+</div>
+<div class="swiper d-block d-md-none" id="programms">
+    <div class="swiper-wrapper">
+        {% for item in programs %}
+            <div class="swiper-slide h-auto">
+                <div class="h-100 w-100">
+                    {% include '/programms.twig' %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>

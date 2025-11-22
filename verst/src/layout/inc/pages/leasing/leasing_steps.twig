@@ -1,0 +1,19 @@
+<div
+	class="bg-light rounded h-100 p-8 pt-14 pt-md-14 position-relative">
+	<!-- Абсолютный элемент по центру -->
+	<div class="position-absolute start-50 translate-middle-x" style="top: -1em">
+		<div class="bg-primary p-2 px-12 text-white fs-4 rounded">
+			{{ item.number }}
+		</div>
+	</div>
+
+	<div class="d-flex flex-column gap-7">
+		<div class="text-center text-md-start">
+			<img style="width: 4em; height: 4em; object-fit: contain" src="/img/leasing_types/{{ imgFolder }}/steps_{{ key }}.svg" alt="">
+		</div>
+		<div class="text-center text-md-start">
+			<div class="fs-5 fs-md-4 fw-semibold">{{ item.description }}</div>
+			<div class="fs-4 fs-md-3">{{ item.description2 }}</div>
+		</div>
+	</div>
+</div>

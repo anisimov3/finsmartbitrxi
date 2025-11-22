@@ -1,0 +1,211 @@
+{#{% set formTabList = {#}
+{#    'form-tab-default-1' : 'Служба качества',#}
+{#    'form-tab-default-2' : 'Сопровождение'#}
+{#} %}#}
+
+{#<div class="container my-20">#}
+{#    <div class="bg-light rounded p-5 p-md-20">#}
+{#        <div class="text-center mb-5">#}
+{#            <div class="fs-16 fw-semibold">#}
+{#                Оставьте заявку и мы предложим вам оптимальные условия#}
+{#            </div>#}
+{#            <div class="fs-12">#}
+{#                Отправка заявки не обязывает вас оформлять лизинг#}
+{#            </div>#}
+{#        </div>#}
+{#        <div class="d-flex flex-wrap gap-3  my-6" id="tab-form" role="tablist">#}
+{#            {% for key,val in formTabList %}#}
+{#                <button class="btn py-2 px-7 fs-4 btn-outline-primary {% if key == 'form-tab-default-1' %} active {% endif %}"#}
+{#                        id="tab-form-btn-{{ key }}" data-bs-toggle="tab" data-bs-target="#tab-form-content-{{ key }}"#}
+{#                type="button" role="tab" aria-controls="tab-form-content" aria-selected="true">#}
+{#                Служба качества#}
+{#                </button>#}
+{#            {% endfor %}#}
+
+{#        </div>#}
+
+{#        <div class="tab-content" id="tab-form-content">#}
+{#            {% for key,val in formTabList %}#}
+{#                <div class="tab-pane fade {% if key == 'form-tab-default-1' %} show active {% endif %}"#}
+{#                     id="tab-form-content-{{ key }}"#}
+{#                     role="tabpanel"#}
+{#                     aria-labelledby="tab-form-content-{{ key }}"#}
+{#                     tabindex="{{ key }}">#}
+{#                    <form action="" method="post" class="row row-gap-5">#}
+{#                        <div class="col-lg-3 main__option mb-3 mb-lg-0 col-md-6">#}
+{#                            {% set cities = [#}
+{#                                'Казань',#}
+{#                                'Уфа',#}
+{#                                'Москва',#}
+{#                                'Тюмень',#}
+{#                                'Екатеринбург',#}
+{#                                'Наб.Челны'#}
+{#                            ] %}#}
+{#                            <select class="js-select2 h-100" name="cities" placeholder="Выбор города">#}
+{#                                <option value=""></option>#}
+{#                                {% for key, item in cities %}#}
+{#                                    <option value="{{ item }}">{{ item  }}</option>#}
+{#                                {% endfor %}#}
+{#                            </select>#}
+{#                        </div>#}
+
+{#                        <div class="col-12 col-md-6 col-lg-4">#}
+{#                            <input type="text" class="form-control" id="" name="name" placeholder="Имя">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-md-6 col-lg-4">#}
+{#                            <input type="text" class="form-control" id="" name="inn" placeholder="ИНН">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-md-12 col-lg-4">#}
+{#                            <input type="text" class="form-control" id="" name="phone" placeholder="+7 (">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-lg-8">#}
+{#                            <input type="text" class="form-control" id="" name="comment" placeholder="Комментарий">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-lg-4">#}
+{#                            <input type="submit" class="btn btn-primary w-100" value="Отправить заявку">#}
+
+{#                            <div class="form-check mt-3">#}
+{#                                <input class="form-check-input" type="checkbox" value="" id="policy_{{ key }}">#}
+{#                                <label class="form-check-label" for="policy_{{ key }}">#}
+{#                                    Отправляя заявку, я даю согласие на обработку персональных данных#}
+{#                                </label>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </form>#}
+{#                </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+
+{#    </div>#}
+{#</div>#}
+
+
+{#<div class="container my-20">#}
+{#    <div class="bg-light rounded p-5 p-md-20">#}
+{#        <div class="text-center mb-5">#}
+{#            <div class="fs-13 fw-semibold">#}
+{#                Оставьте заявку и мы предложим вам оптимальные условия#}
+{#            </div>#}
+{#            <div class="fs-10">#}
+{#                Отправка заявки не обязывает вас оформлять лизинг#}
+{#            </div>#}
+{#        </div>#}
+{#        <form action="" method="post" class="row mt-11 row-gap-5">#}
+{#            <div class="col-12 col-md-6 col-lg-4 main__option ">#}
+{#                {% set cities = [#}
+{#                    'Казань',#}
+{#                    'Уфа',#}
+{#                    'Москва',#}
+{#                    'Тюмень',#}
+{#                    'Екатеринбург',#}
+{#                    'Наб.Челны'#}
+{#                ] %}#}
+{#                <select class="js-select2 h-100" name="cities" placeholder="Выбор города">#}
+{#                    <option value=""></option>#}
+{#                    {% for key, item in cities %}#}
+{#                        <option value="{{ item }}">{{ item  }}</option>#}
+{#                    {% endfor %}#}
+{#                </select>#}
+{#            </div>#}
+
+{#            <div class="col-12 col-md-6 fs-5 col-lg-4">#}
+{#                <input type="text" class="form-control border border-secondary-subtle" id="" name="name" placeholder="Имя">#}
+{#            </div>#}
+
+{#            <div class="col-12 col-md-6 fs-5 col-lg-4">#}
+{#                <input type="text" class="form-control border border-secondary-subtle" id="" name="phone" placeholder="+7 (">#}
+{#            </div>#}
+
+{#            <div class="col-12 col-md-6 fs-5 col-lg-4">#}
+{#                <input type="email" class="form-control border border-secondary-subtle" id="" name="email" placeholder="Почта">#}
+{#            </div>#}
+
+{#            <div class="col-12 col-md-6 fs-5 col-lg-4">#}
+{#                <input type="text" class="form-control border border-secondary-subtle" id="" name="inn" placeholder="ИНН">#}
+{#            </div>#}
+
+{#            <div class="col-12 col-md-6 col-lg-4">#}
+{#                <input type="submit" class=" btn btn-primary w-100" value="Отправить заявку">#}
+{#            </div>#}
+
+
+{#            <div class="col-12 row mt-3">#}
+{#                <div class="col-4"></div>#}
+{#                <div class="col-4">*Необязательное поле для заполнения данных</div>#}
+{#                <div class="form-check col-4">#}
+{#                    <input class="form-check-input" type="checkbox" value="" id="policy_{{ key }}">#}
+{#                    <label class="form-check-label" for="policy_{{ key }}">#}
+{#                        Отправляя заявку, я даю согласие на обработку персональных данных#}
+{#                    </label>#}
+{#                </div>#}
+{#            </div>#}
+{#        </form>#}
+
+
+
+{#    </div>#}
+{#</div>#}
+
+
+<form action="" method="post" class="default_form row mt-11 row-gap-5">
+    <div class="col-12 col-md-6 fs-5 col-lg-4 main__option ">
+        {% set cities = [
+            'Казань',
+            'Уфа',
+            'Москва',
+            'Тюмень',
+            'Екатеринбург',
+            'Наб.Челны'
+        ] %}
+        <select class="js-select2  h-100" name="cities" placeholder="Выбор города*">
+            <option value=""></option>
+            {% for key, item in cities %}
+                <option value="{{ item }}">{{ item  }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-12 col-md-6 fs-5 col-lg-4">
+        <input type="text" class=" ps-7 form-control border border-secondary-subtle" id="" name="name" placeholder="Имя*">
+    </div>
+
+    <div class="col-12 col-md-6 fs-5 col-lg-4">
+        <input type="tel" class="ps-7 form-control border border-secondary-subtle" id="phone" name="phone" placeholder="+7 (___) ___-__-__*">
+    </div>
+
+    <div class="col-12 col-md-6 fs-5 col-lg-4">
+        <input type="email" class="ps-7 form-control border border-secondary-subtle" id="" name="email" placeholder="Электронная Почта*">
+    </div>
+
+    <div class="col-12 col-md-6 fs-5 col-lg-4">
+        <input type="number" class="ps-7 form-control border border-secondary-subtle" id="" name="inn" placeholder="ИНН">
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <input type="submit" class="ps-7 default_form__submit btn btn-primary w-100" value="Отправить заявку">
+    </div>
+    <div class="d-none d-md-block col-4"></div>
+    <div class="col-12 col-md-4 fs-3 text-center text-md-start">*Необязательное поле для заполнения данных</div>
+    <div class="col-12 col-md-4 fs-3 text-center text-md-start">
+        Отправляя заявку, я даю <a class="text-grey" href="#">согласие на обработку персональных данных</a>
+        {#            <input class="form-check-input" type="checkbox" value="" id="policy_{{ key }}">#}
+        {#            <label class="form-check-label" for="policy_{{ key }}">#}
+        {#                Отправляя заявку, я даю согласие на обработку персональных данных#}
+        {#            </label>#}
+    </div>
+
+    {#            <div class="col-12 row">#}
+    {#                #}
+    {#            </div>#}
+{#    <div class="col-12 row mt-3">#}
+{#        <div class="col-4"></div>#}
+{#        <div class="col-4 ">*Необязательное поле для заполнения данных</div>#}
+{#        <div class="form-check col-4">#}
+{#            Отправляя заявку, я даю согласие на обработку персональных данных#}
+{#            <input class="form-check-input" type="checkbox" value="" id="policy_{{ key }}">#}
+{#            <label class="form-check-label" for="policy_{{ key }}">#}
+{#                Отправляя заявку, я даю согласие на обработку персональных данных#}
+{#            </label>#}
+{#        </div>#}
+{#    </div>#}
+</form>

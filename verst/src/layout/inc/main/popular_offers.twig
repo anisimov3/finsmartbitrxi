@@ -1,0 +1,151 @@
+{% set popularTitle = popularTitle|default('Популярные предложения Finsmart') %}
+{% set popularSubtitle = popularSubtitle|default(null) %}
+{% set showIcons = showIcons|default(true) %}
+{% set showCats = showCats|default(true) %}
+{% set showSubCats = showSubCats|default(true) %}
+{% set productsCount = productsCount|default(8) %}
+{% set showCatalogButton = showCatalogButton|default(true) %}
+{% set showPaginator = showPaginator|default(false) %}
+{% set isSwiper = isSwiper|default(true) %}
+
+{% set mainCatalog = "mainCatalog" %}
+{% if not isSwiper %}
+	{% set mainCatalog = "" %}
+{% endif %}
+
+<div class="container my-12 my-md-15">
+	<div class="h1">
+		{{ popularTitle }}
+	</div>
+	{% if showCats %}
+		<div class="mb-12 mb-md-20 swiper" id="catalog">
+			<div class='swiper-wrapper'>
+
+
+				{% set counter = 1 %}
+				{% for category in globalCatalogCategories %}
+
+					<div class="swiper-slide col-6 col-md-3 mb-3 col-xl-1-5 categorie--rounded overflow-hidden categorie_wraper catalog__categorie_wraper">
+
+						<label class="h-100 categorie categorie_wraper__categorie" for="flexRadioDefault_{{ counter }}">
+							<input class="radio" type="radio" name="flexRadioDefault" id="flexRadioDefault_{{ counter }}" style="display: none;" {{ counter == 1 ? 'checked' : '' }}>
+							<div class="bg-light h-100 text-decoration-none text-dark hover-shadow ">
+								<div>
+									<img src="/img/home/Catalog_categories_{{ counter }}.png" class="w-100" alt="">
+								</div>
+								<div class="card-body p-4 pb-8 pt-3">
+									<div class="mb-0 d-flex align-items-start categorie__title">{{ category.title }}</div>
+								</div>
+							</div>
+						</label>
+
+					</div>
+					{% set counter = counter + 1 %}
+				{% endfor %}
+			</div>
+		</div>
+	{% endif %}
+
+	{% if popularSubtitle %}
+		<div class="h1 mb-6">
+			{{ popularSubtitle }}
+		</div>
+	{% endif %}
+
+	{% if showIcons or showSubCats %}
+		<div class="row">
+			{% if showSubCats %}
+				<div class="col-12 col-md-6 d-flex justify-content-between justify-content-md-start gap-3 minh42">
+					{% set catalogTabList = {
+                'catalog-tab-default-1' : 'Все',
+                'catalog-tab-default-2' : 'С пробегом',
+                'catalog-tab-default-3' : 'Новые',
+            } %}
+					{% for key,val in catalogTabList %}
+						<button class="catalogTab btn py-1 px-6  fs-4 btn-outline-primary {% if key == 'form-tab-default-1' %} active {% endif %}" id="tab-form-btn-{{ key }}" data-bs-toggle="tab" data-bs-target="#tab-form-content-{{ key }}" type="button" role="tab" aria-controls="tab-form-content" aria-selected="true">
+							{{ val }}
+						</button>
+					{% endfor %}
+				</div>
+			{% endif %}
+			{% if showIcons %}
+				<div class="d-none d-md-flex col-lg-6 col-sm-8 align-items-center gap-2">
+					<div class="d-flex flex-wrap w-100 gap-2 justify-content-between" style="min-width: 0;">
+
+						{% for i in 1..9 %}
+							<img class="img-fluid" src="/img/home/car_brand_{{ i }}.png" style="max-height: 42px; width: auto;" alt="">
+						{% endfor %}
+					</div>
+				</div>
+			{% endif %}
+		</div>
+	{% endif %}
+
+	{% if filterType == 'passenger' %}
+		{% include '/filter_passenger.twig' %}
+	{% elseif filterType == 'used' %}
+		{% include '/filter_used.twig' %}
+		{% else%}
+		{% include '/filter_main.twig' %}
+	{% endif %}
+
+	<div class="p-0 mt-12 justify-content-between">
+		{% if isSwiper %}
+			<div class="row d-none d-lg-flex">
+				{% for i in 0..(productsCount - 1) %}
+					<div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3">
+						{% include '/catalog_item.twig' %}
+					</div>
+				{% endfor %}
+			</div>
+
+			<div class="swiper d-lg-none" id="{{ mainCatalog }}">
+				<div class="swiper-wrapper mb-10">
+					{% for i in 0..(productsCount - 1) %}
+						<div class="swiper-slide">
+							{% include '/catalog_item.twig' %}
+						</div>
+					{% endfor %}
+				</div>
+				<div class="swiper-pagination mt-12"></div>
+			</div>
+		{% else %}
+			<div class="row">
+				{% for i in 0..(productsCount - 1) %}
+					<div class="col-12 col-md-6 col-lg-4 col-xl-3 col-xxl-3">
+						{% include '/catalog_item.twig' %}
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+
+	{% if showPaginator %}
+		<nav class="my-2 my-md-8" aria-label="...">
+			<ul class="pagination justify-content-center d-flex gap-3 text-dark">
+				{% for i in 1..4 %}
+					<li class="page-item bg-body border" data-page="{{ i }}" style="min-width: 30px; min-height: 30px; border-color: #D9D9D9;">
+						<a class="bg-body text-dark page-link text-center d-flex justify-content-center align-items-center" href="?page={{ i }}">{{ i }}</a>
+					</li>
+				{% endfor %}
+				<li class="page-item d-flex flex-column justify-content-end" style="min-width: 30px; min-height: 30px">
+					<div class="d-flex justify-content-around">
+						<div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+						<div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+						<div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+					</div>
+				</li>
+				<li class="page-item border-1 border" data-page="100" style="min-width: 30px; min-height: 30px; border-color: #D9D9D9;">
+					<a class=" bg-body text-dark page-link text-center d-flex justify-content-center align-items-center" href="?page=10">10</a>
+				</li>
+
+			</ul>
+		</nav>
+	{% endif %}
+
+	{% if showCatalogButton %}
+		<div class="d-flex justify-content-center mt-6">
+			<a class="btn bg-secondary fs-3 fw-normal px-22" href="/catalog.html">Перейти в каталог</a>
+		</div>
+	{% endif %}
+</div>

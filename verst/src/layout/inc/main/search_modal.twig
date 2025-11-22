@@ -1,0 +1,89 @@
+<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true" data-bs-backdrop="false">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header border-bottom">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <h5 class="modal-title fw-semibold" id="searchModalLabel">Поиск</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="modal-body p-4">
+                {# Поле поиска #}
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between rounded bg-light px-4 py-3">
+                        <input type="text" id="searchInputMobile" class="form-control border-0 bg-light rounded w-100 shadow-none" placeholder="Поиск в каталоге автомобилей" autofocus>
+                        <div class="d-flex">
+                            <img class="m-auto" src="/img/main/Search.svg" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                {# Результаты поиска #}
+                <div class="search-results-mobile" id="searchResultsMobile" style="display: none;">
+                    {# Категории #}
+                    <div class="search-results__section mb-4">
+                        <div class="search-results__title mb-2">Категории</div>
+                        <div class="search-results__item">Хэтчбек</div>
+                    </div>
+
+                    {# Акционные предложения #}
+                    <div class="search-results__section mb-4">
+                        <div class="search-results__title mb-2">Акционные предложения</div>
+                        <div class="search-results__promo-card position-relative">
+                            <div class="d-flex flex-column">
+                                <div class="position-relative">
+                                    <img src="/img/home/car.png" class="search-results__promo-image w-100" alt="Lada Granta">
+                                    <div class="search-results__discount-icon">
+                                        <img class="w-100" src="/img/home/discount.svg" alt="">
+                                    </div>
+                                </div>
+                                <div class="position-relative p-4">
+                                    <div class="search-results__promo-date mb-1">27/09/2025</div>
+                                    <div class="search-results__promo-title mb-2">Скидки на новые легковые автомобили Lada Granta</div>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="search-results__tag-primary text-white rounded">Аванс 0%</span>
+                                        <span class="search-results__tag-warning rounded">Скидка 100 000 ₽</span>
+                                        <span class="search-results__tag-primary text-white rounded">Лизинг до 5 лет</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Марки автомобилей #}
+                    <div class="search-results__section mb-4">
+                        <div class="search-results__title mb-2">Марки автомобилей</div>
+                        <div class="search-results__item">Lada</div>
+                    </div>
+
+                    {# Актуальные предложения #}
+                    <div class="search-results__section mb-4">
+                        <div class="search-results__title mb-2">Актуальные предложения</div>
+                        <div class="d-flex flex-column gap-3">
+                            {% for i in 1..3 %}
+                                <div class="search-results__product-card bg-light">
+                                    <div class="position-relative">
+                                        <img src="/img/home/car.png" class="search-results__product-image w-100" alt="LADA Granta">
+                                    </div>
+                                    <div class="p-4">
+                                        <div class="search-results__product-name fw-normal mb-2">LADA Granta</div>
+                                        <div class="search-results__product-price fw-semibold mb-3">от 1 220 000 ₽</div>
+                                        <a href="/product_card.html" class="search-results__product-btn btn btn-primary w-100 py-2">Оставить заявку</a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {# Кнопка "Показать все предложения" #}
+                    <div>
+                        <a href="/catalog.html" class="search-results__show-all-btn w-100 fw-normal rounded">
+                            Показать все предложения
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

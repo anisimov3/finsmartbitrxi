@@ -1,0 +1,78 @@
+<div class="city-selector position-absolute bg-white z-3" id="citySelector">
+    <div class="city-selector__inner">
+        {# Заголовок #}
+        <div class="city-selector__header">
+            <h5 class="city-selector__title">Выберите город</h5>
+        </div>
+
+        {# Поле поиска #}
+        <div class="city-selector__search-wrapper">
+            <div class="city-selector__search-input-wrapper">
+                <input type="text" id="citySearchInput" class="form-control border-0 bg-light rounded w-100 shadow-none city-selector__search-input" placeholder="Уфа">
+                <div class="d-flex">
+                    <img class="m-auto" src="/img/main/Search.svg" alt="">
+                </div>
+            </div>
+        </div>
+
+        {# Список городов #}
+        <div class="city-selector__list" id="cityList">
+            {# Сообщение "Города не найдены" #}
+            <div class="city-selector__no-results" id="cityNoResults" style="display: none;">
+                <div class="">
+                    <div class="city-selector__no-results-text">Города не найдены</div>
+                </div>
+            </div>
+            
+            {% set cities = {
+                'А': ['Абакан', 'Альметьевск', 'Анапа', 'Архангельск', 'Астрахань'],
+                'Б': ['Балашиха', 'Барнаул', 'Белгород', 'Бийск', 'Брянск'],
+                'В': ['Великий Новгород', 'Владивосток', 'Владикавказ', 'Владимир', 'Волгоград', 'Вологда', 'Воронеж'],
+                'Г': ['Грозный'],
+                'Д': ['Дзержинск', 'Димитровград'],
+                'Е': ['Екатеринбург', 'Елец'],
+                'Ж': ['Железнодорожный'],
+                'З': ['Златоуст'],
+                'И': ['Иваново', 'Ижевск', 'Иркутск'],
+                'Й': [],
+                'К': ['Казань', 'Калининград', 'Калуга', 'Кемерово', 'Киров', 'Коломна', 'Комсомольск-на-Амуре', 'Королёв', 'Кострома', 'Краснодар', 'Красноярск', 'Курган', 'Курск'],
+                'Л': ['Липецк'],
+                'М': ['Магнитогорск', 'Махачкала', 'Москва', 'Мурманск'],
+                'Н': ['Набережные Челны', 'Нижневартовск', 'Нижний Новгород', 'Нижний Тагил', 'Новокузнецк', 'Новороссийск', 'Новосибирск', 'Ногинск'],
+                'О': ['Омск', 'Орёл', 'Оренбург'],
+                'П': ['Пенза', 'Пермь', 'Петрозаводск', 'Подольск', 'Псков'],
+                'Р': ['Ростов-на-Дону', 'Рязань'],
+                'С': ['Самара', 'Санкт-Петербург', 'Саранск', 'Саратов', 'Севастополь', 'Симферополь', 'Смоленск', 'Сочи', 'Ставрополь', 'Стерлитамак', 'Сургут'],
+                'Т': ['Тамбов', 'Тверь', 'Тольятти', 'Томск', 'Тула', 'Тюмень'],
+                'У': ['Улан-Удэ', 'Ульяновск', 'Уфа'],
+                'Ф': [],
+                'Х': ['Хабаровск', 'Химки'],
+                'Ц': [],
+                'Ч': ['Чебоксары', 'Челябинск', 'Череповец'],
+                'Ш': ['Шахты'],
+                'Щ': [],
+                'Э': ['Энгельс'],
+                'Ю': ['Южно-Сахалинск'],
+                'Я': ['Якутск', 'Ярославль']
+            } %}
+            
+            <div class="city-selector__row">
+                {% for letter, cityList in cities %}
+                    {% if cityList|length > 0 %}
+                        <div class="city-selector__col">
+                            <div class="city-selector__letter">{{ letter }}</div>
+                            <div class="city-selector__items">
+                                {% for city in cityList %}
+                                    <div class="city-selector__item city-item-link" data-city="{{ city }}">
+                                        {{ city }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+

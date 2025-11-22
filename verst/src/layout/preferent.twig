@@ -1,0 +1,224 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Льготный лизинг" %}
+
+{% block page %}
+
+	{% set mainBanner = {
+        'title': 'Программа<br>«Льготный лизинг»',
+        'text': 'Государственный инструмент поддержки вашего бизнеса.',
+        'img': 'img/leasing_programs/banner_main_preferent.png',
+        'img_mob': 'img/leasing_programs/banner_main_preferent_mob.png',
+        'button': true,
+        'textfs': '4'
+    } %}
+	{% include '/inc/main/main_banner.twig' %}
+
+	{% set steps = [
+        {
+
+            description: "Время рассмотрения",
+            description2: 'до 4 часов'
+        },
+        {
+
+            description: "Тип имущества:",
+            description2: 'легковой транспорт, легковой коммерческий, коммерческий, грузовой, спецтехника'
+        },
+        {
+
+            description: "Подготовка договоров",
+            description2: 'до 4 часов'
+        },
+        {
+
+            description: "Сумма финансирования",
+            description2: 'без ограничений'
+        },
+        {
+
+            description: "Аванс",
+            description2: 'от 0%'
+        },
+        {
+
+            description: "Срок лизинга",
+            description2: 'от 12 месяцев'
+        },
+    ] %}
+	{% set imgFolder = 'express' %}
+	<div class="container my-12 my-md-20">
+		<div class="h1 mb-5">
+			О программе:
+		</div>
+
+
+		<div class="row row-gap-8">
+			{% for key, item in steps %}
+				<div class="h-auto col-12 col-md-6 col-lg-4 col-xl-3 col-xxl-2">
+					{% include '/inc/pages/leasing/leasing_about_program.twig' %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+	<div class="container my-12 my-md-20">
+		{% include '/inc/form/calculator.twig' %}
+	</div>
+
+	{% set mainBanner = {
+        'title': 'Колесные автотранспортные средства',
+        'subsidies': '10',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Lada, Solaris, ВОЛГАБАС, ТЗА, ЛИАЗ, КАВЗ, ПАЗ, УАЗ, НЕФАЗ, ГАЗ, УРАЛ, СИМАЗ,<br>Sollers, ВИС, КАМАЗ.',
+        'img': 'img/leasing_types/banner_main_preferent_ext_1.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 500 000 рублей на один предмет лизинга'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Электромобили и последовательные гибриды',
+        'subsidies': '35',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Моторинвест, Электромобили Мануфэкчуринг РУС, Москвич 3е, АМБЕРАВТО A5,<br>VOYAH FREE, VOYAH DREAM, VOYAH PASSION',
+        'img': 'img/leasing_types/banner_main_preferent_ext_2.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 2 000 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Седельные тягачи',
+        'subsidies': '20',
+        'title2': 'Новые автомобили марки:',
+        'text': 'КАМАЗ, Valdai',
+        'img': 'img/leasing_types/banner_main_preferent_ext_3.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 1 700 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	{% set mainBanner = {
+        'title': 'Туристические автобусы категории №3',
+        'subsidies': '20',
+        'title2': 'Автомобили, участвующие в программе:',
+        'text': 'Sollers SA9, SA6 и Волгабас Marathon, Serpantin',
+        'img': 'img/leasing_types/banner_main_preferent_ext_4.png',
+        'button': true,
+        'textfs': '4',
+        'conditions': [
+            '<b>Срок лизинга</b> - от 12 мес.',
+            '<b>Год выпуска ТС</b> - 2024-2025',
+            '<b>Страна производства ТС</b> - РФ',
+            '<b>Сумма скидки:</b> не более 2 000 000 рублей на один автобус'
+        ]
+    } %}
+	{% include '/inc/pages/leasing/leasing_pref_banner.twig' %}
+
+	<div class="container my-12 my-md-20">
+		<h1 class="h1 mb-3 mb-md-6">
+			Условия
+		</h1>
+		{% set conditions = [
+            {
+                'title': "Лизингополучатель",
+                'text': "Любая форма: АО, ООО, ИП"
+            },
+            {
+                'title': "Тип имущества",
+                'text': "Новое, текущего года выпуска, ранее не эксплуатировалось. Не стоит/не стояло в регистрационном учёте и не было в собственности ФЛ."
+            },
+            {
+                'title': "Срок ведения бизнеса",
+                'text': "От 12 месяцев"
+            },
+            {
+                'title': "Поручительство ЮЛ/ФЛ",
+                'text': "По решению комитета"
+            },
+            {
+                'title': "Валюты для оплаты",
+                'text': "Рубли"
+            },
+            {
+                'title': "Субсидия идёт в зачёт аванса по договору лизинга за каждый элемент техники",
+                'text': "При сроке деятельности менее минимального возраста возможно рассмотрение лизингового проекта при предоставлении поручительства ЮЛ со сроком деятельности более 12 месяцев."
+            },
+            {
+                'title': "Страхование",
+                'text': "Обязательно, на весь срок лизинга. Оплата через ЛК или напрямую в аккредитованную ЛД страховую компанию с предоставлением подтверждающих наличие полиса документов."
+            },
+            {
+                'title': "Досрочное погашение",
+                'text': "Есть возможность, начиная с 7 платежного периода."
+            },
+            {
+                'title': "Срок действия программы",
+                'text': "Субсидия предоставляется, пока не закончится денежный фонд."
+            }
+        ]   %}
+		<div class="overflow-x-auto">
+			<div class="border border-1 table-scroll-wrapper-700">
+				{% for item in conditions %}
+					<div class="row px-0 mx-0 py-5 fs-5 align-items-center {{ not loop.last ? 'border-bottom' : '' }}">
+						<div class="col-1 text-center text-primary">{{ loop.index }}</div>
+						<div class="col-3 fw-semibold">{{item.title }}</div>
+						<div class="col-8">{{ item.text }}</div>
+					</div>
+
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+
+	{% set list = [
+        'СОПД',
+        'Паспорт',
+        'Карточка 51 счёта (за последние 12 месяцев)',
+        'Реквизиты',
+        'Выписка по р/с',
+    ] %}
+	{% set htmlString = '' %}
+	{% for key,val in list %}
+		{% set htmlString = htmlString ~ '
+        <div class="d-flex align-items-center gap-5">
+            <div class="bg-primary text-white rounded-circle fw-semibold p-1 px-3">
+                ' ~ (key + 1) ~ '
+            </div>
+            <div>
+                ' ~ val ~ '
+            </div>
+        </div>'
+        %}
+	{% endfor %}
+	{% set mainBanner = {
+        'title': 'Пакет документов<br>для ЮЛ/ИП',
+        'text': '<div class="d-flex flex-column gap-2 mt-7">' ~ htmlString ~ '</div>',
+        'img': 'img/leasing_programs/express/banner_main_express_2.png',
+        'button': false,
+        'textfs': '4',
+    } %}
+	{% include '/inc/main/main_banner.twig' %}
+
+	{% include '/inc/faq/faq.twig' %}
+
+{% endblock %}

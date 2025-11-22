@@ -1,0 +1,143 @@
+{% set formTabList = {
+    'form-tab-default-1' : {
+        'button': 'Служба качества',
+        'title': 'Оставьте заявку, и мы разберёмся в вашем вопросе',
+        'subtitle': 'Помогите нам стать лучше'
+    },
+    'form-tab-default-2' : {
+        'button': 'Сопровождение',
+        'title': 'Оставьте заявку, всегда поможем!',
+        'subtitle': 'Поддержка на каждом этапе'
+    }
+} %}
+
+<div class="bg-light rounded px-5 py-10 px-md-20 py-md-20">
+    <div class="text-center mb-5" id="dynamic-form-title">
+        <div class="fs-13 fw-semibold lh-sm formTitle">
+            {{ formTabList['form-tab-default-1'].title }}
+        </div>
+        <div class="fs-md-10 fs-8 mt-md-2 mt-3 text-muted formSubTitle">
+            {{ formTabList['form-tab-default-1'].subtitle }}
+        </div>
+    </div>
+{#    <div class="mb-4">#}
+{#        <h2 id="dynamic-form-title" class="form-title">{{ formTabList['form-tab-default-1'].title }}</h2>#}
+{#    </div>#}
+
+    <div class="d-flex flex-wrap gap-3 my-6" id="tab-form" role="tablist">
+        {% for key,tab in formTabList %}
+            <button class="btn py-2 px-7 fs-4 btn-outline-primary {% if key == 'form-tab-default-1' %} active {% endif %}"
+                    id="tab-form-btn-{{ key }}"
+                    data-bs-toggle="tab"
+                    data-bs-target="#tab-form-content-{{ key }}"
+                    data-title="{{ tab.title }}"
+                    type="button" role="tab"
+                    aria-controls="tab-form-content"
+                    aria-selected="true"
+                    onclick="document.getElementById('dynamic-form-title').querySelector('.formTitle').textContent = '{{ tab.title }}';
+                            document.getElementById('dynamic-form-title').querySelector('.formSubTitle').textContent = '{{ tab.subtitle }}'">
+                {{ tab.button }}
+            </button>
+        {% endfor %}
+    </div>
+
+    <div class="tab-content" id="tab-form-content">
+
+
+        <div class="tab-pane fade show active "
+             id="tab-form-content-form-tab-default-1"
+             role="tabpanel"
+             aria-labelledby="tab-form-content-form-tab-default-1"
+             tabindex="form-tab-default-1">
+            <form action="" method="post" class="default_form row mt-11 row-gap-5">
+
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="text" class=" ps-7 form-control border border-secondary-subtle" id="" name="name" placeholder="Имя">
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="number" class="ps-7 form-control border border-secondary-subtle" id="" name="inn" placeholder="ИНН">
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="tel" class="ps-7 form-control border border-secondary-subtle" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+                </div>
+
+                <div class="col-12 col-md-8">
+                    <input type="text" class="ps-7 form-control border border-secondary-subtle" id="" name="comment" placeholder="Комментарий">
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <input type="submit" class="ps-7 default_form__submit btn btn-primary w-100" value="Отправить заявку">
+                </div>
+                <div class="d-none d-md-block col-8"></div>
+                <div class="col-12 col-md-4 fs-3 text-center text-md-start">
+                    Отправляя заявку, я даю <a class="text-grey" href="#">согласие на обработку персональных данных</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="tab-pane fade "
+             id="tab-form-content-form-tab-default-2"
+             role="tabpanel"
+             aria-labelledby="tab-form-content-form-tab-default-2"
+             tabindex="form-tab-default-2">
+            <form action="" method="post" class="default_form row mt-11 row-gap-5">
+
+
+                <div class="col-12 fs-5 main__option">
+                    {% set subjects = [
+                        'Тема1',
+                        'Тема2',
+                        'Тема3',
+                        'Тема4',
+                        'Тема5',
+                        'Тема6'
+                    ] %}
+                    <select class="js-select2  h-100" name="subject" placeholder="Выберите тему обращения">
+                        <option value=""></option>
+                        {% for key, item in subjects %}
+                            <option value="{{ item }}">{{ item  }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="text" class=" ps-7 form-control border border-secondary-subtle" id="" name="name" placeholder="Имя*">
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="number" class="ps-7 form-control border border-secondary-subtle" id="" name="inn" placeholder="ИНН">
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="tel" class="ps-7 form-control border border-secondary-subtle" id="phone" name="phone" placeholder="+7 (___) ___-__-__*">
+                </div>
+
+                <div class="col-12 col-md-6 fs-5 col-lg-4">
+                    <input type="text" class="ps-7 form-control border border-secondary-subtle" id="" name="comment" placeholder="Комментарий">
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <input type="submit" class="ps-7 default_form__submit btn btn-primary w-100" value="Отправить">
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="ps-7 default_form__submit btn btn-outline-primary w-100">
+                        <span id="buttonText">Прикрепить документ</span>
+                        <input type="file" hidden
+                               onchange="document.getElementById('buttonText').textContent = this.files[0] ? this.files[0].name : 'Выбрать файл'">
+                    </label>
+                </div>
+
+                <div class="d-none d-md-block col-4"></div>
+                <div class="col-12 col-md-4 fs-3 text-center text-md-start">
+                    Отправляя заявку, я даю <a class="text-grey" href="#">согласие на обработку персональных данных</a>
+                </div>
+                <div class="col-12 col-md-4 fs-3 text-center text-md-start">При направлении заявки, не забудьте подписать бумажную версию документа и прикрепить скан. Формы заявлений можно взять в разделе «Документы».</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+

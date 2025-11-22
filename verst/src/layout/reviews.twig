@@ -1,0 +1,107 @@
+{% extends "templates/base.twig" %}
+
+{% set title = "Отзывы" %}
+
+{% block page %}
+
+    <div class="container my-8 my-sm-15">
+
+        <div class="mb-10">
+            <h1 class="mb-2">
+                Отзывы
+            </h1>
+            <div class="fs-6">
+                Обратная связь от клиентов и партнеров о нашей компании
+            </div>
+
+            <div class="row row-gap-5 my-10">
+                {% set reviews = [
+                    {
+                        'text': "Оформление лизинга прошло быстро и без лишних хлопот. Менеджер подробно объяснил все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Остались довольны прозрачными все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Оформление лизинга прошло быстро и без лишних хлопот.",
+                        'logotheme': 'light'
+                    },
+                    {
+                        'text': "Оформление лизинга прошло быстро и без лишних хлопот. Менеджер подробно объяснил все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Остались довольны прозрачными все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Оформление лизинга прошло быстро и без лишних хлопот.",
+                        'logotheme': 'darck'
+                    },
+                    {
+                        'text': "Оформление лизинга прошло быстро и без лишних хлопот. Менеджер подробно объяснил все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Остались довольны прозрачными",
+                        'logotheme': 'darck'
+                    },
+                    {
+                        'text': "Оформление лизинга прошло быстро и без лишних хлопот. Менеджер подробно объяснил все условия и помог выбрать оптимальный вариант. Документы подготовили оперативно, процесс согласования занял минимум времени. Остались довольны прозрачными",
+                        'logotheme': 'light'
+                    },
+
+                ] %}
+
+                {% for item in reviews %}
+                <div class="col-12 col-md-6">
+                    <div class="reviews__item bg-light rounded p-4 h-100">
+                        <div class="p-4 pb-0 pe-8">
+                            <div class="{{ item.logotheme == 'light' ? 'bg-white' : 'bg-grey' }}  w-100 p-2" style="height: 52px; border-radius: 10px">
+
+                                <img src="{{ item.logotheme == 'light' ? 'img/reviews/light.png' : 'img/reviews/darck.png' }}" class="h-100 object-fit-contain img-fluid" alt="">
+
+                            </div>
+                            <div class="item__text item__text-close my-6 fs-3">
+                               {{ item.text }}
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <div class="btn btn-primary border-0 py-3 px-4">
+                                <div class="d-flex align-items-center">
+                                    <span class="fs-2">Читать полностью</span>
+
+                                    <img class="reviews__btn h-100 object-fit-contain ms-3" src="img/main/arrow_icon.svg" alt="">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <nav class="" aria-label="...">
+                <ul class="pagination justify-content-center d-flex gap-3 text-dark">
+                    {% for i in 1..5 %}
+                        <li class="page-item bg-body border" data-page="{{ i }}" style="min-width: 30px; min-height: 30px; border-color: #D9D9D9;"><a class="bg-body text-dark page-link text-center d-flex justify-content-center align-items-center" href="/reviews.html?page={{ i }}">{{ i }}</a></li>
+                    {% endfor %}
+                    <li class="page-item d-flex flex-column justify-content-end" style="min-width: 30px; min-height: 30px">
+                        <div class="d-flex justify-content-around">
+                            <div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+                            <div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+                            <div class="rounded bg-grey" style="min-width: 5px; min-height: 5px"></div>
+                        </div>
+                    </li>
+                    <li class="page-item border-1 border" data-page="99" style="min-width: 30px; min-height: 30px; border-color: #D9D9D9;"><a class=" bg-body text-dark page-link text-center d-flex justify-content-center align-items-center" href="/reviews.html?page=99">99</a></li>
+
+                </ul>
+            </nav>
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    {% include '/inc/form/form_tabs_second.twig' %}
+
+    {% include '/inc/faq/faq.twig' %}
+
+{% endblock %}
